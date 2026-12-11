@@ -1,0 +1,2607 @@
+{
+  "id": "ntw-wardrobe-research",
+  "version": "1.0-draft",
+  "cohort": "sdsu",
+  "questions": [
+    {
+      "id": "wardrobe-size",
+      "section": "Behind the closet doors",
+      "prompt": "Approximately how many clothing items do you own?",
+      "type": "single",
+      "optional": true,
+      "rankable": false,
+      "options": [
+        {
+          "id": "under-50",
+          "label": "Under 50",
+          "image": "/research/assets/size-under-50.webp"
+        },
+        {
+          "id": "50-99",
+          "label": "50–99",
+          "image": "/research/assets/size-50-99.webp"
+        },
+        {
+          "id": "100-199",
+          "label": "100–199",
+          "image": "/research/assets/size-100-199.webp"
+        },
+        {
+          "id": "200-299",
+          "label": "200–299",
+          "image": "/research/assets/size-200-299.webp"
+        },
+        {
+          "id": "300-499",
+          "label": "300–499",
+          "image": "/research/assets/size-300-499.webp"
+        },
+        {
+          "id": "500-699",
+          "label": "500–699",
+          "image": "/research/assets/size-500-699.webp"
+        },
+        {
+          "id": "700",
+          "label": "700+",
+          "image": "/research/assets/size-700-plus.webp"
+        },
+        {
+          "id": "not-sure",
+          "label": "Not sure",
+          "image": "/research/assets/size-unsure.webp"
+        }
+      ],
+      "followups": [],
+      "hint": "Exclude shoes, bags and accessories. Your best guess will do."
+    },
+    {
+      "id": "storage",
+      "section": "Behind the closet doors",
+      "prompt": "Where do you keep your clothing?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "bedroom-closet",
+          "label": "Bedroom closet",
+          "image": "/research/assets/storage-closet.webp"
+        },
+        {
+          "id": "drawers-dressers",
+          "label": "Drawers & dressers",
+          "image": "/research/assets/storage-dresser.webp"
+        },
+        {
+          "id": "under-bed-storage",
+          "label": "Under-bed storage",
+          "image": "/research/assets/storage-under-bed.webp"
+        },
+        {
+          "id": "family-home",
+          "label": "Family home",
+          "image": "/research/assets/storage-family.webp"
+        },
+        {
+          "id": "someone-else-s-home",
+          "label": "Someone else’s home",
+          "image": "/research/assets/storage-other-home.webp"
+        },
+        {
+          "id": "other-storage",
+          "label": "Other storage",
+          "image": "/research/assets/storage-other.webp"
+        },
+        {
+          "id": "other-rooms-or-closets",
+          "label": "Other rooms or closets"
+        }
+      ],
+      "followups": [
+        {
+          "id": "storage-movement",
+          "prompt": "How often do you move clothing between homes?",
+          "type": "single",
+          "options": [
+            {
+              "id": "weekly",
+              "label": "Weekly"
+            },
+            {
+              "id": "monthly",
+              "label": "Monthly"
+            },
+            {
+              "id": "a-few-times-per-semester",
+              "label": "A few times per semester"
+            },
+            {
+              "id": "during-school-breaks",
+              "label": "During school breaks"
+            },
+            {
+              "id": "rarely",
+              "label": "Rarely"
+            },
+            {
+              "id": "never",
+              "label": "Never"
+            }
+          ],
+          "condition": "family home or someone else’s home selected",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "any",
+            "questionId": "storage",
+            "ids": [
+              "family-home",
+              "someone-else-s-home"
+            ]
+          }
+        }
+      ],
+      "rankingPrompt": "Which locations do you use most often?"
+    },
+    {
+      "id": "utilization",
+      "section": "Behind the closet doors",
+      "prompt": "What percentage of your wardrobe do you wear in a typical month?",
+      "type": "single",
+      "optional": true,
+      "rankable": false,
+      "options": [
+        {
+          "id": "under-10",
+          "label": "Under 10%"
+        },
+        {
+          "id": "10-24",
+          "label": "10–24%"
+        },
+        {
+          "id": "25-49",
+          "label": "25–49%"
+        },
+        {
+          "id": "50-74",
+          "label": "50–74%"
+        },
+        {
+          "id": "75-or-more",
+          "label": "75% or more"
+        },
+        {
+          "id": "not-sure",
+          "label": "Not sure"
+        }
+      ],
+      "followups": [
+        {
+          "id": "unworn-reasons",
+          "prompt": "What keeps you from wearing some of your clothes?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "i-forget-about-them",
+              "label": "I forget about them"
+            },
+            {
+              "id": "they-don-t-fit",
+              "label": "They don’t fit"
+            },
+            {
+              "id": "i-don-t-know-how-to-style-them",
+              "label": "I don’t know how to style them"
+            },
+            {
+              "id": "special-occasions-only",
+              "label": "Special occasions only"
+            },
+            {
+              "id": "out-of-season",
+              "label": "Out of season"
+            },
+            {
+              "id": "my-style-has-changed",
+              "label": "My style has changed"
+            },
+            {
+              "id": "damaged",
+              "label": "Damaged"
+            },
+            {
+              "id": "other",
+              "label": "Other"
+            }
+          ],
+          "condition": "less than 75%",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "any",
+            "questionId": "utilization",
+            "ids": [
+              "under-10",
+              "10-24",
+              "25-49",
+              "50-74"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "section": "The art of getting dressed",
+      "prompt": "How often do you attend events where you plan a specific outfit or follow a dress code?",
+      "type": "single",
+      "optional": true,
+      "rankable": false,
+      "options": [
+        {
+          "id": "never",
+          "label": "Never"
+        },
+        {
+          "id": "1-2-times-per-month",
+          "label": "1–2 times per month"
+        },
+        {
+          "id": "3-5-times-per-month",
+          "label": "3–5 times per month"
+        },
+        {
+          "id": "6-9-times-per-month",
+          "label": "6–9 times per month"
+        },
+        {
+          "id": "10-times-per-month",
+          "label": "10+ times per month"
+        }
+      ],
+      "followups": [
+        {
+          "id": "event-types",
+          "prompt": "What kinds of events do you dress for?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "sorority-theme-nights",
+              "label": "Sorority theme nights"
+            },
+            {
+              "id": "formals",
+              "label": "Formals"
+            },
+            {
+              "id": "date-parties",
+              "label": "Date parties"
+            },
+            {
+              "id": "birthdays",
+              "label": "Birthdays"
+            },
+            {
+              "id": "nights-out",
+              "label": "Nights out"
+            },
+            {
+              "id": "career-events",
+              "label": "Career events"
+            },
+            {
+              "id": "weddings",
+              "label": "Weddings"
+            },
+            {
+              "id": "concerts-and-festivals",
+              "label": "Concerts and festivals"
+            },
+            {
+              "id": "other",
+              "label": "Other"
+            }
+          ],
+          "condition": "not Never",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "events",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "dress-code",
+          "prompt": "Do these events typically have a mood board, theme or dress code?",
+          "type": "single",
+          "options": [
+            {
+              "id": "always",
+              "label": "Always"
+            },
+            {
+              "id": "often",
+              "label": "Often"
+            },
+            {
+              "id": "sometimes",
+              "label": "Sometimes"
+            },
+            {
+              "id": "rarely",
+              "label": "Rarely"
+            },
+            {
+              "id": "never",
+              "label": "Never"
+            }
+          ],
+          "condition": "not Never",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "events",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "event-challenge",
+          "prompt": "What is the hardest part about dressing for these events?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "finding-something-appropriate",
+              "label": "Finding something appropriate"
+            },
+            {
+              "id": "interpreting-the-theme",
+              "label": "Interpreting the theme"
+            },
+            {
+              "id": "putting-together-an-outfit",
+              "label": "Putting together an outfit"
+            },
+            {
+              "id": "not-repeating-a-previous-look",
+              "label": "Not repeating a previous look"
+            },
+            {
+              "id": "finding-something-affordable",
+              "label": "Finding something affordable"
+            },
+            {
+              "id": "nothing-in-particular",
+              "label": "Nothing in particular",
+              "exclusive": true
+            }
+          ],
+          "condition": "not Never",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "events",
+            "ids": [
+              "never"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "frustrations",
+      "section": "The art of getting dressed",
+      "prompt": "What frustrates you most about getting dressed or managing your wardrobe?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "nothing-feels-right",
+          "label": "Nothing feels right"
+        },
+        {
+          "id": "i-don-t-know-what-goes-together",
+          "label": "I don’t know what goes together"
+        },
+        {
+          "id": "i-forget-what-i-own",
+          "label": "I forget what I own"
+        },
+        {
+          "id": "i-can-t-find-an-item",
+          "label": "I can’t find an item"
+        },
+        {
+          "id": "my-clothes-don-t-fit-how-i-want",
+          "label": "My clothes don’t fit how I want"
+        },
+        {
+          "id": "everything-i-want-is-dirty",
+          "label": "Everything I want is dirty"
+        },
+        {
+          "id": "i-don-t-have-enough-time",
+          "label": "I don’t have enough time"
+        },
+        {
+          "id": "i-feel-like-i-repeat-outfits-too-often",
+          "label": "I feel like I repeat outfits too often"
+        },
+        {
+          "id": "i-have-too-many-clothes",
+          "label": "I have too many clothes"
+        },
+        {
+          "id": "my-closet-is-disorganized",
+          "label": "My closet is disorganized"
+        },
+        {
+          "id": "i-struggle-to-dress-for-occasions",
+          "label": "I struggle to dress for occasions"
+        },
+        {
+          "id": "i-buy-things-i-don-t-end-up-wearing",
+          "label": "I buy things I don’t end up wearing"
+        },
+        {
+          "id": "nothing-in-particular",
+          "label": "Nothing in particular",
+          "exclusive": true
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "followups": [
+        {
+          "id": "pain-frequency",
+          "prompt": "How often does this problem cost you time, money or change your plans?",
+          "type": "single",
+          "options": [
+            {
+              "id": "weekly-or-more",
+              "label": "Weekly or more"
+            },
+            {
+              "id": "monthly",
+              "label": "Monthly"
+            },
+            {
+              "id": "a-few-times-per-year",
+              "label": "A few times per year"
+            },
+            {
+              "id": "rarely",
+              "label": "Rarely"
+            },
+            {
+              "id": "never",
+              "label": "Never"
+            }
+          ],
+          "condition": "one or more frustrations selected",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "frustrations",
+            "ids": [
+              "nothing-in-particular"
+            ]
+          }
+        }
+      ],
+      "rankingPrompt": "Which would you most like to solve?"
+    },
+    {
+      "id": "inspiration",
+      "section": "The art of getting dressed",
+      "prompt": "Where do you get outfit inspiration?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "tiktok",
+          "label": "TikTok",
+          "image": "/research/assets/inspo-tiktok.webp"
+        },
+        {
+          "id": "pinterest",
+          "label": "Pinterest",
+          "image": "/research/assets/inspo-pinterest.webp"
+        },
+        {
+          "id": "instagram",
+          "label": "Instagram",
+          "image": "/research/assets/inspo-instagram.webp"
+        },
+        {
+          "id": "friends",
+          "label": "Friends",
+          "image": "/research/assets/inspo-friends.webp"
+        },
+        {
+          "id": "event-mood-boards",
+          "label": "Event mood boards",
+          "image": "/research/assets/inspo-event.webp"
+        },
+        {
+          "id": "my-previous-outfits",
+          "label": "My previous outfits",
+          "image": "/research/assets/inspo-own-outfits.webp"
+        },
+        {
+          "id": "influencers",
+          "label": "Influencers",
+          "image": "/research/assets/inspo-influencers.webp"
+        },
+        {
+          "id": "fashion-magazines",
+          "label": "Fashion magazines",
+          "image": "/research/assets/inspo-magazines.webp"
+        },
+        {
+          "id": "people-i-see-in-everyday-life",
+          "label": "People I see in everyday life",
+          "image": "/research/assets/inspo-street-style.webp"
+        },
+        {
+          "id": "my-own-ideas",
+          "label": "My own ideas",
+          "image": "/research/assets/inspo-own-ideas.webp"
+        },
+        {
+          "id": "i-don-t-actively-look-for-inspiration",
+          "label": "I don’t actively look for inspiration",
+          "exclusive": true,
+          "image": "/research/assets/inspo-no-inspiration.webp"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "followups": [
+        {
+          "id": "inspiration-save",
+          "prompt": "Do you save your outfit inspiration somewhere?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "pinterest-boards",
+              "label": "Pinterest boards"
+            },
+            {
+              "id": "instagram-saved-posts",
+              "label": "Instagram saved posts"
+            },
+            {
+              "id": "screenshots",
+              "label": "Screenshots"
+            },
+            {
+              "id": "camera-roll-albums",
+              "label": "Camera roll albums"
+            },
+            {
+              "id": "notes",
+              "label": "Notes"
+            },
+            {
+              "id": "i-don-t-save-it",
+              "label": "I don’t save it",
+              "exclusive": true
+            }
+          ],
+          "condition": "actively seeks inspiration",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "inspiration",
+            "ids": [
+              "i-don-t-actively-look-for-inspiration"
+            ]
+          }
+        },
+        {
+          "id": "inspiration-recreate",
+          "prompt": "How often do you recreate the outfits you save?",
+          "type": "single",
+          "options": [
+            {
+              "id": "often",
+              "label": "Often"
+            },
+            {
+              "id": "sometimes",
+              "label": "Sometimes"
+            },
+            {
+              "id": "rarely",
+              "label": "Rarely"
+            },
+            {
+              "id": "never",
+              "label": "Never"
+            }
+          ],
+          "condition": "saves inspiration",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "inspiration-save",
+            "ids": [
+              "i-don-t-save-it"
+            ]
+          }
+        }
+      ],
+      "rankingPrompt": "Which sources inspire you most?"
+    },
+    {
+      "id": "current-system",
+      "section": "The art of getting dressed",
+      "prompt": "How do you currently keep track of your clothes and plan outfits?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "memory",
+          "label": "Memory"
+        },
+        {
+          "id": "physical-closet-organization",
+          "label": "Physical closet organization"
+        },
+        {
+          "id": "saved-outfit-photos",
+          "label": "Saved outfit photos"
+        },
+        {
+          "id": "pinterest-boards",
+          "label": "Pinterest boards"
+        },
+        {
+          "id": "notes-or-spreadsheets",
+          "label": "Notes or spreadsheets"
+        },
+        {
+          "id": "digital-closet-or-outfit-app",
+          "label": "Digital closet or outfit app"
+        },
+        {
+          "id": "ask-friends-for-advice",
+          "label": "Ask friends for advice"
+        },
+        {
+          "id": "i-don-t-have-a-system",
+          "label": "I don’t have a system",
+          "exclusive": true
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "followups": [
+        {
+          "id": "app-feedback",
+          "prompt": "Which app do you use, and what do you like or dislike about it?",
+          "type": "text",
+          "options": [],
+          "condition": "Digital closet or outfit app selected",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "any",
+            "questionId": "current-system",
+            "ids": [
+              "digital-closet-or-outfit-app"
+            ]
+          }
+        },
+        {
+          "id": "app-consideration",
+          "prompt": "Have you ever considered using a digital wardrobe?",
+          "type": "single",
+          "options": [
+            {
+              "id": "currently-considering-it",
+              "label": "Currently considering it"
+            },
+            {
+              "id": "tried-one-before",
+              "label": "Tried one before"
+            },
+            {
+              "id": "never-considered-it",
+              "label": "Never considered it"
+            },
+            {
+              "id": "not-interested",
+              "label": "Not interested"
+            }
+          ],
+          "condition": "Digital closet or outfit app not selected",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "answeredWithout",
+            "questionId": "current-system",
+            "ids": [
+              "digital-closet-or-outfit-app"
+            ]
+          }
+        }
+      ],
+      "rankingPrompt": "Which methods do you rely on most?"
+    },
+    {
+      "id": "photo-frequency",
+      "section": "Outfits, memories & daily rituals",
+      "prompt": "How often do you take photos of your outfits?",
+      "type": "single",
+      "optional": true,
+      "rankable": false,
+      "options": [
+        {
+          "id": "multiple-times-a-day",
+          "label": "Multiple times a day"
+        },
+        {
+          "id": "daily-or-almost-daily",
+          "label": "Daily or almost daily"
+        },
+        {
+          "id": "several-times-a-week",
+          "label": "Several times a week"
+        },
+        {
+          "id": "a-few-times-a-month",
+          "label": "A few times a month"
+        },
+        {
+          "id": "mostly-for-special-occasions",
+          "label": "Mostly for special occasions"
+        },
+        {
+          "id": "rarely",
+          "label": "Rarely"
+        },
+        {
+          "id": "never",
+          "label": "Never"
+        }
+      ],
+      "followups": [
+        {
+          "id": "photo-when",
+          "prompt": "When do you usually take outfit photos?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "before-leaving-home",
+              "label": "Before leaving home"
+            },
+            {
+              "id": "in-a-mirror-during-the-day",
+              "label": "In a mirror during the day"
+            },
+            {
+              "id": "at-an-event",
+              "label": "At an event"
+            },
+            {
+              "id": "when-trying-on-clothes",
+              "label": "When trying on clothes"
+            },
+            {
+              "id": "when-shopping",
+              "label": "When shopping"
+            },
+            {
+              "id": "when-someone-else-photographs-me",
+              "label": "When someone else photographs me"
+            },
+            {
+              "id": "other",
+              "label": "Other"
+            }
+          ],
+          "condition": "not Never",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "photo-use",
+      "section": "Outfits, memories & daily rituals",
+      "prompt": "What do you currently do with your outfit photos?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "keep-them-in-my-camera-roll",
+          "label": "Keep them in my camera roll",
+          "image": "/research/assets/photo-camera-roll.webp",
+          "showWhen": {
+            "op": "without",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "post-them-on-social-media",
+          "label": "Post them on social media",
+          "image": "/research/assets/photo-social.webp",
+          "showWhen": {
+            "op": "without",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "organize-them-into-albums",
+          "label": "Organize them into albums",
+          "image": "/research/assets/photo-album.webp",
+          "showWhen": {
+            "op": "without",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "send-them-to-friends",
+          "label": "Send them to friends",
+          "image": "/research/assets/photo-friends.webp",
+          "showWhen": {
+            "op": "without",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "save-them-for-inspiration",
+          "label": "Save them for inspiration",
+          "image": "/research/assets/photo-inspiration.webp",
+          "showWhen": {
+            "op": "without",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "forget-about-them",
+          "label": "Forget about them",
+          "image": "/research/assets/photo-forgotten.webp",
+          "showWhen": {
+            "op": "without",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "delete-them",
+          "label": "Delete them",
+          "showWhen": {
+            "op": "without",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          },
+          "image": "/research/assets/photo-delete.webp"
+        },
+        {
+          "id": "use-a-dedicated-outfit-app",
+          "label": "Use a dedicated outfit app",
+          "showWhen": {
+            "op": "without",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          },
+          "image": "/research/assets/photo-app.webp"
+        },
+        {
+          "id": "i-don-t-take-outfit-photos",
+          "label": "I don’t take outfit photos",
+          "exclusive": true,
+          "image": "/research/assets/photo-none.webp"
+        },
+        {
+          "id": "other",
+          "label": "Other",
+          "showWhen": {
+            "op": "without",
+            "questionId": "photo-frequency",
+            "ids": [
+              "never"
+            ]
+          }
+        }
+      ],
+      "followups": [
+        {
+          "id": "photo-organization",
+          "prompt": "Would you like a more organized way to revisit your outfit photos?",
+          "type": "single",
+          "options": [
+            {
+              "id": "definitely",
+              "label": "Definitely"
+            },
+            {
+              "id": "probably",
+              "label": "Probably"
+            },
+            {
+              "id": "maybe",
+              "label": "Maybe"
+            },
+            {
+              "id": "probably-not",
+              "label": "Probably not"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "condition": "takes outfit photos",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "photo-use",
+            "ids": [
+              "i-don-t-take-outfit-photos"
+            ]
+          }
+        }
+      ],
+      "rankingPrompt": "What do you do most often?"
+    },
+    {
+      "id": "outfit-revisit",
+      "section": "Outfits, memories & daily rituals",
+      "prompt": "When and why do you look back at previous outfits?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "remember-an-outfit-i-liked",
+          "label": "Remember an outfit I liked"
+        },
+        {
+          "id": "recreate-a-previous-look",
+          "label": "Recreate a previous look"
+        },
+        {
+          "id": "see-what-i-wore-to-a-particular-event",
+          "label": "See what I wore to a particular event"
+        },
+        {
+          "id": "remember-who-saw-me-wearing-something",
+          "label": "Remember who saw me wearing something"
+        },
+        {
+          "id": "avoid-repeating-an-outfit-around-the-same-people",
+          "label": "Avoid repeating an outfit around the same people"
+        },
+        {
+          "id": "see-how-my-style-has-changed",
+          "label": "See how my style has changed"
+        },
+        {
+          "id": "find-inspiration-when-getting-dressed",
+          "label": "Find inspiration when getting dressed"
+        },
+        {
+          "id": "remember-a-particular-day-or-experience",
+          "label": "Remember a particular day or experience"
+        },
+        {
+          "id": "find-a-specific-piece-of-clothing",
+          "label": "Find a specific piece of clothing"
+        },
+        {
+          "id": "i-rarely-look-back-at-previous-outfits",
+          "label": "I rarely look back at previous outfits",
+          "exclusive": true
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "followups": [
+        {
+          "id": "revisit-ease",
+          "prompt": "How easy is it to find the outfit you’re looking for?",
+          "type": "single",
+          "options": [
+            {
+              "id": "very-easy",
+              "label": "Very easy"
+            },
+            {
+              "id": "somewhat-easy",
+              "label": "Somewhat easy"
+            },
+            {
+              "id": "sometimes-difficult",
+              "label": "Sometimes difficult"
+            },
+            {
+              "id": "very-difficult",
+              "label": "Very difficult"
+            },
+            {
+              "id": "i-usually-give-up",
+              "label": "I usually give up"
+            }
+          ],
+          "condition": "revisits outfits",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "outfit-revisit",
+            "ids": [
+              "i-rarely-look-back-at-previous-outfits"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "wear-motivation",
+      "section": "Outfits, memories & daily rituals",
+      "prompt": "What would make recording your daily outfits worthwhile?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "remembering-outfits-i-loved",
+          "label": "Remembering outfits I loved",
+          "image": "/research/assets/wear-favorites.webp"
+        },
+        {
+          "id": "keeping-a-personal-fashion-diary",
+          "label": "Keeping a personal fashion diary",
+          "image": "/research/assets/wear-diary.webp"
+        },
+        {
+          "id": "knowing-what-i-wore-to-particular-events",
+          "label": "Knowing what I wore to particular events",
+          "image": "/research/assets/wear-events.webp"
+        },
+        {
+          "id": "remembering-who-saw-me-in-what",
+          "label": "Remembering who saw me in what",
+          "image": "/research/assets/wear-who-saw.webp"
+        },
+        {
+          "id": "avoiding-unintended-outfit-repeats",
+          "label": "Avoiding unintended outfit repeats",
+          "image": "/research/assets/wear-repeat.webp"
+        },
+        {
+          "id": "discovering-my-most-worn-clothes",
+          "label": "Discovering my most-worn clothes",
+          "image": "/research/assets/wear-most-worn.webp"
+        },
+        {
+          "id": "getting-personalized-outfit-ideas",
+          "label": "Getting personalized outfit ideas",
+          "image": "/research/assets/wear-ideas.webp"
+        },
+        {
+          "id": "understanding-how-my-style-changes",
+          "label": "Understanding how my style changes",
+          "image": "/research/assets/wear-evolution.webp"
+        },
+        {
+          "id": "seeing-interesting-wardrobe-statistics",
+          "label": "Seeing interesting wardrobe statistics",
+          "image": "/research/assets/wear-stats.webp"
+        },
+        {
+          "id": "understanding-cost-per-wear",
+          "label": "Understanding cost per wear",
+          "image": "/research/assets/wear-cost-per-wear.webp"
+        },
+        {
+          "id": "remembering-special-moments",
+          "label": "Remembering special moments",
+          "image": "/research/assets/wear-memories.webp"
+        },
+        {
+          "id": "sharing-outfit-inspiration-with-friends",
+          "label": "Sharing outfit inspiration with friends",
+          "image": "/research/assets/wear-sharing.webp"
+        },
+        {
+          "id": "nothing-i-wouldn-t-want-to-log-outfits",
+          "label": "Nothing — I wouldn’t want to log outfits",
+          "exclusive": true,
+          "image": "/research/assets/wear-no-logging.webp"
+        }
+      ],
+      "followups": [
+        {
+          "id": "wear-frequency",
+          "prompt": "How often could you realistically see yourself recording outfits?",
+          "type": "single",
+          "options": [
+            {
+              "id": "every-time-i-change-outfits",
+              "label": "Every time I change outfits"
+            },
+            {
+              "id": "daily",
+              "label": "Daily"
+            },
+            {
+              "id": "a-few-times-a-week",
+              "label": "A few times a week"
+            },
+            {
+              "id": "special-occasions-only",
+              "label": "Special occasions only"
+            },
+            {
+              "id": "occasionally",
+              "label": "Occasionally"
+            },
+            {
+              "id": "never",
+              "label": "Never"
+            }
+          ],
+          "condition": "has a motivation",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "wear-motivation",
+            "ids": [
+              "nothing-i-wouldn-t-want-to-log-outfits"
+            ]
+          }
+        },
+        {
+          "id": "wear-method",
+          "prompt": "How would you prefer to record a wear?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "take-an-outfit-photo",
+              "label": "Take an outfit photo"
+            },
+            {
+              "id": "select-the-garments-i-wore",
+              "label": "Select the garments I wore"
+            },
+            {
+              "id": "upload-an-existing-outfit-photo",
+              "label": "Upload an existing outfit photo"
+            },
+            {
+              "id": "repeat-a-previously-saved-outfit",
+              "label": "Repeat a previously saved outfit"
+            },
+            {
+              "id": "quick-end-of-day-recap",
+              "label": "Quick end-of-day recap"
+            },
+            {
+              "id": "i-wouldn-t-want-to-record-it",
+              "label": "I wouldn’t want to record it",
+              "exclusive": true
+            }
+          ],
+          "condition": "has a motivation",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "all",
+            "rules": [
+              {
+                "op": "someExcept",
+                "questionId": "wear-motivation",
+                "ids": [
+                  "nothing-i-wouldn-t-want-to-log-outfits"
+                ]
+              },
+              {
+                "op": "without",
+                "questionId": "wear-frequency",
+                "ids": [
+                  "never"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "wear-reminder",
+          "prompt": "Would a reminder help?",
+          "type": "single",
+          "options": [
+            {
+              "id": "before-getting-dressed",
+              "label": "Before getting dressed"
+            },
+            {
+              "id": "after-getting-dressed",
+              "label": "After getting dressed"
+            },
+            {
+              "id": "at-the-end-of-the-day",
+              "label": "At the end of the day"
+            },
+            {
+              "id": "only-when-i-request-one",
+              "label": "Only when I request one"
+            },
+            {
+              "id": "no-reminders",
+              "label": "No reminders"
+            }
+          ],
+          "condition": "has a motivation",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "all",
+            "rules": [
+              {
+                "op": "someExcept",
+                "questionId": "wear-motivation",
+                "ids": [
+                  "nothing-i-wouldn-t-want-to-log-outfits"
+                ]
+              },
+              {
+                "op": "without",
+                "questionId": "wear-frequency",
+                "ids": [
+                  "never"
+                ]
+              },
+              {
+                "op": "without",
+                "questionId": "wear-method",
+                "ids": [
+                  "i-wouldn-t-want-to-record-it"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "daily-moments",
+      "section": "Outfits, memories & daily rituals",
+      "prompt": "When would you naturally reach for a digital wardrobe throughout your day?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "before-getting-dressed",
+          "label": "Before getting dressed"
+        },
+        {
+          "id": "after-getting-dressed",
+          "label": "After getting dressed"
+        },
+        {
+          "id": "while-shopping",
+          "label": "While shopping"
+        },
+        {
+          "id": "when-making-plans",
+          "label": "When making plans"
+        },
+        {
+          "id": "when-taking-outfit-photos",
+          "label": "When taking outfit photos"
+        },
+        {
+          "id": "when-doing-laundry",
+          "label": "When doing laundry"
+        },
+        {
+          "id": "when-looking-for-something",
+          "label": "When looking for something"
+        },
+        {
+          "id": "at-the-end-of-the-day",
+          "label": "At the end of the day"
+        },
+        {
+          "id": "when-i-m-bored-or-curious",
+          "label": "When I’m bored or curious"
+        },
+        {
+          "id": "none-of-these",
+          "label": "None of these",
+          "exclusive": true
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "followups": [],
+      "rankingPrompt": "Which would give you the strongest reason to open the app?"
+    },
+    {
+      "id": "shopping-sources",
+      "section": "The way we shop",
+      "prompt": "Where do you typically get your clothes?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "online-stores",
+          "label": "Online stores",
+          "image": "/research/assets/shop-online.webp"
+        },
+        {
+          "id": "physical-stores",
+          "label": "Physical stores",
+          "image": "/research/assets/shop-physical.webp"
+        },
+        {
+          "id": "thrift-stores",
+          "label": "Thrift stores",
+          "image": "/research/assets/shop-thrift.webp"
+        },
+        {
+          "id": "online-resale-platforms",
+          "label": "Online resale platforms",
+          "image": "/research/assets/shop-resale.webp"
+        },
+        {
+          "id": "vintage-stores",
+          "label": "Vintage stores",
+          "image": "/research/assets/shop-vintage.webp"
+        },
+        {
+          "id": "rental-services",
+          "label": "Rental services",
+          "image": "/research/assets/shop-rental.webp"
+        },
+        {
+          "id": "gifts-and-hand-me-downs",
+          "label": "Gifts and hand-me-downs",
+          "image": "/research/assets/shop-gifts.webp"
+        },
+        {
+          "id": "clothing-swaps",
+          "label": "Clothing swaps",
+          "image": "/research/assets/shop-swaps.webp"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "followups": [
+        {
+          "id": "retailers",
+          "prompt": "Which stores or brands do you shop from most often?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "zara",
+              "label": "Zara"
+            },
+            {
+              "id": "princess-polly",
+              "label": "Princess Polly"
+            },
+            {
+              "id": "aritzia",
+              "label": "Aritzia"
+            },
+            {
+              "id": "urban-outfitters",
+              "label": "Urban Outfitters"
+            },
+            {
+              "id": "h-m",
+              "label": "H&M"
+            },
+            {
+              "id": "abercrombie",
+              "label": "Abercrombie"
+            },
+            {
+              "id": "amazon",
+              "label": "Amazon"
+            },
+            {
+              "id": "revolve",
+              "label": "Revolve"
+            },
+            {
+              "id": "lululemon",
+              "label": "Lululemon"
+            },
+            {
+              "id": "free-people",
+              "label": "Free People"
+            },
+            {
+              "id": "anthropologie",
+              "label": "Anthropologie"
+            },
+            {
+              "id": "target",
+              "label": "Target"
+            },
+            {
+              "id": "other",
+              "label": "Other"
+            }
+          ],
+          "condition": "shops online or in stores",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "any",
+            "questionId": "shopping-sources",
+            "ids": [
+              "online-stores",
+              "physical-stores",
+              "thrift-stores",
+              "vintage-stores",
+              "online-resale-platforms"
+            ]
+          }
+        },
+        {
+          "id": "receipt-provider",
+          "prompt": "Which email service do you typically use for online shopping receipts?",
+          "type": "single",
+          "options": [
+            {
+              "id": "gmail",
+              "label": "Gmail"
+            },
+            {
+              "id": "outlook-hotmail",
+              "label": "Outlook / Hotmail"
+            },
+            {
+              "id": "icloud",
+              "label": "iCloud"
+            },
+            {
+              "id": "yahoo",
+              "label": "Yahoo"
+            },
+            {
+              "id": "other",
+              "label": "Other"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "condition": "shops online",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "any",
+            "questionId": "shopping-sources",
+            "ids": [
+              "online-stores",
+              "online-resale-platforms"
+            ]
+          }
+        }
+      ],
+      "rankingPrompt": "Where do you shop most often?"
+    },
+    {
+      "id": "purchase-motivation",
+      "section": "The way we shop",
+      "prompt": "What usually motivates you to buy new clothes?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "a-specific-event-or-theme",
+          "label": "A specific event or theme"
+        },
+        {
+          "id": "replacing-something-i-need",
+          "label": "Replacing something I need"
+        },
+        {
+          "id": "something-i-saw-on-social-media",
+          "label": "Something I saw on social media"
+        },
+        {
+          "id": "friends-or-people-i-admire-wearing-it",
+          "label": "Friends or people I admire wearing it"
+        },
+        {
+          "id": "shopping-for-fun",
+          "label": "Shopping for fun"
+        },
+        {
+          "id": "a-sale-or-promotion",
+          "label": "A sale or promotion"
+        },
+        {
+          "id": "completing-an-outfit",
+          "label": "Completing an outfit"
+        },
+        {
+          "id": "trying-a-new-style",
+          "label": "Trying a new style"
+        },
+        {
+          "id": "change-in-size-or-fit",
+          "label": "Change in size or fit"
+        },
+        {
+          "id": "seasonal-changes",
+          "label": "Seasonal changes"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "followups": [
+        {
+          "id": "event-purchases",
+          "prompt": "How often do you buy something new rather than wearing something you already own for an event?",
+          "type": "single",
+          "options": [
+            {
+              "id": "always",
+              "label": "Always"
+            },
+            {
+              "id": "often",
+              "label": "Often"
+            },
+            {
+              "id": "sometimes",
+              "label": "Sometimes"
+            },
+            {
+              "id": "rarely",
+              "label": "Rarely"
+            },
+            {
+              "id": "never",
+              "label": "Never"
+            }
+          ],
+          "condition": "A specific event or theme selected",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "any",
+            "questionId": "purchase-motivation",
+            "ids": [
+              "a-specific-event-or-theme"
+            ]
+          }
+        },
+        {
+          "id": "duplicate-purchases",
+          "prompt": "In the past six months, have you bought something and later realized you owned something very similar?",
+          "type": "single",
+          "options": [
+            {
+              "id": "more-than-once",
+              "label": "More than once"
+            },
+            {
+              "id": "once",
+              "label": "Once"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "condition": "always",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "always"
+          }
+        }
+      ]
+    },
+    {
+      "id": "returns",
+      "section": "The way we shop",
+      "prompt": "Which best describes your experience with clothing returns?",
+      "type": "single",
+      "optional": true,
+      "rankable": false,
+      "options": [
+        {
+          "id": "i-rarely-return-clothes",
+          "label": "I rarely return clothes"
+        },
+        {
+          "id": "i-return-purchases-occasionally",
+          "label": "I return purchases occasionally"
+        },
+        {
+          "id": "i-regularly-buy-things-to-try-at-home-and-return",
+          "label": "I regularly buy things to try at home and return"
+        },
+        {
+          "id": "i-often-keep-things-i-intended-to-return",
+          "label": "I often keep things I intended to return"
+        },
+        {
+          "id": "i-rarely-shop-for-clothing",
+          "label": "I rarely shop for clothing"
+        }
+      ],
+      "followups": [
+        {
+          "id": "return-friction",
+          "prompt": "What makes clothing returns difficult?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "forgetting-the-deadline",
+              "label": "Forgetting the deadline"
+            },
+            {
+              "id": "losing-the-receipt",
+              "label": "Losing the receipt"
+            },
+            {
+              "id": "not-having-time",
+              "label": "Not having time"
+            },
+            {
+              "id": "packaging-or-shipping",
+              "label": "Packaging or shipping"
+            },
+            {
+              "id": "forgetting-which-items-need-returning",
+              "label": "Forgetting which items need returning"
+            },
+            {
+              "id": "no-difficulties",
+              "label": "No difficulties",
+              "exclusive": true
+            },
+            {
+              "id": "other",
+              "label": "Other"
+            }
+          ],
+          "condition": "makes or intends returns",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "any",
+            "questionId": "returns",
+            "ids": [
+              "i-return-purchases-occasionally",
+              "i-regularly-buy-things-to-try-at-home-and-return",
+              "i-often-keep-things-i-intended-to-return"
+            ]
+          }
+        },
+        {
+          "id": "missed-deadlines",
+          "prompt": "How often have you missed a return deadline in the past six months?",
+          "type": "single",
+          "options": [
+            {
+              "id": "never",
+              "label": "Never"
+            },
+            {
+              "id": "once",
+              "label": "Once"
+            },
+            {
+              "id": "2-3-times",
+              "label": "2–3 times"
+            },
+            {
+              "id": "4-times",
+              "label": "4+ times"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "condition": "Forgetting the deadline selected",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "any",
+            "questionId": "return-friction",
+            "ids": [
+              "forgetting-the-deadline"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "section": "Sharing & caring",
+      "prompt": "How often do you borrow or lend clothing?",
+      "type": "single",
+      "optional": true,
+      "rankable": false,
+      "options": [
+        {
+          "id": "never",
+          "label": "Never"
+        },
+        {
+          "id": "a-few-times-per-year",
+          "label": "A few times per year"
+        },
+        {
+          "id": "monthly",
+          "label": "Monthly"
+        },
+        {
+          "id": "weekly",
+          "label": "Weekly"
+        },
+        {
+          "id": "multiple-times-per-week",
+          "label": "Multiple times per week"
+        }
+      ],
+      "followups": [
+        {
+          "id": "share-direction",
+          "prompt": "Do you mostly borrow, lend or both?",
+          "type": "single",
+          "options": [
+            {
+              "id": "mostly-borrow",
+              "label": "Mostly borrow"
+            },
+            {
+              "id": "mostly-lend",
+              "label": "Mostly lend"
+            },
+            {
+              "id": "both-equally",
+              "label": "Both equally"
+            }
+          ],
+          "condition": "not Never",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "sharing",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "share-friction",
+          "prompt": "What challenges have you experienced?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "late-returns",
+              "label": "Late returns"
+            },
+            {
+              "id": "damage",
+              "label": "Damage"
+            },
+            {
+              "id": "lost-items",
+              "label": "Lost items"
+            },
+            {
+              "id": "forgetting-who-has-something",
+              "label": "Forgetting who has something"
+            },
+            {
+              "id": "uncomfortable-asking-for-something-back",
+              "label": "Uncomfortable asking for something back"
+            },
+            {
+              "id": "forgetting-to-return-something",
+              "label": "Forgetting to return something"
+            },
+            {
+              "id": "no-problems",
+              "label": "No problems",
+              "exclusive": true
+            }
+          ],
+          "condition": "not Never",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "sharing",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "shared-items",
+          "prompt": "What do you typically share?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "dresses",
+              "label": "Dresses"
+            },
+            {
+              "id": "tops",
+              "label": "Tops"
+            },
+            {
+              "id": "jackets",
+              "label": "Jackets"
+            },
+            {
+              "id": "pants",
+              "label": "Pants"
+            },
+            {
+              "id": "shoes",
+              "label": "Shoes"
+            },
+            {
+              "id": "bags",
+              "label": "Bags"
+            },
+            {
+              "id": "jewelry",
+              "label": "Jewelry"
+            },
+            {
+              "id": "accessories",
+              "label": "Accessories"
+            },
+            {
+              "id": "costumes",
+              "label": "Costumes"
+            }
+          ],
+          "condition": "not Never",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "sharing",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "share-duration",
+          "prompt": "How long do borrowed items typically stay with someone else?",
+          "type": "single",
+          "options": [
+            {
+              "id": "same-day",
+              "label": "Same day"
+            },
+            {
+              "id": "a-few-days",
+              "label": "A few days"
+            },
+            {
+              "id": "a-week",
+              "label": "A week"
+            },
+            {
+              "id": "several-weeks",
+              "label": "Several weeks"
+            },
+            {
+              "id": "a-month-or-more",
+              "label": "A month or more"
+            },
+            {
+              "id": "it-varies",
+              "label": "It varies"
+            }
+          ],
+          "condition": "not Never",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "sharing",
+            "ids": [
+              "never"
+            ]
+          }
+        },
+        {
+          "id": "share-comfort",
+          "prompt": "How comfortable are you lending your clothes?",
+          "type": "single",
+          "options": [
+            {
+              "id": "very-comfortable",
+              "label": "Very comfortable"
+            },
+            {
+              "id": "somewhat-comfortable",
+              "label": "Somewhat comfortable"
+            },
+            {
+              "id": "depends-on-the-person-or-item",
+              "label": "Depends on the person or item"
+            },
+            {
+              "id": "somewhat-uncomfortable",
+              "label": "Somewhat uncomfortable"
+            },
+            {
+              "id": "very-uncomfortable",
+              "label": "Very uncomfortable"
+            }
+          ],
+          "condition": "not Never",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "sharing",
+            "ids": [
+              "never"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "section": "Sharing & caring",
+      "prompt": "What challenges do you experience when caring for your clothes?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "understanding-care-labels",
+          "label": "Understanding care labels",
+          "image": "/research/assets/care-label.webp"
+        },
+        {
+          "id": "removing-stains",
+          "label": "Removing stains",
+          "image": "/research/assets/care-stains.webp"
+        },
+        {
+          "id": "preventing-damage",
+          "label": "Preventing damage",
+          "image": "/research/assets/care-damage.webp"
+        },
+        {
+          "id": "managing-laundry",
+          "label": "Managing laundry",
+          "image": "/research/assets/care-laundry.webp"
+        },
+        {
+          "id": "repairs-alterations",
+          "label": "Repairs & alterations",
+          "image": "/research/assets/care-repair.webp"
+        },
+        {
+          "id": "knowing-what-s-clean",
+          "label": "Knowing what’s clean",
+          "image": "/research/assets/care-clean.webp"
+        },
+        {
+          "id": "finding-time",
+          "label": "Finding time",
+          "image": "/research/assets/care-time.webp"
+        },
+        {
+          "id": "putting-clothes-away",
+          "label": "Putting clothes away",
+          "image": "/research/assets/care-put-away.webp"
+        },
+        {
+          "id": "knowing-which-detergent-to-use",
+          "label": "Knowing which detergent to use",
+          "image": "/research/assets/care-detergent.webp"
+        },
+        {
+          "id": "no-major-challenges",
+          "label": "No major challenges",
+          "exclusive": true,
+          "image": "/research/assets/care-no-challenges.webp"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "followups": [
+        {
+          "id": "damage-types",
+          "prompt": "What has happened to your clothes?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "shrinking",
+              "label": "Shrinking"
+            },
+            {
+              "id": "fading",
+              "label": "Fading"
+            },
+            {
+              "id": "pilling",
+              "label": "Pilling"
+            },
+            {
+              "id": "stretching",
+              "label": "Stretching"
+            },
+            {
+              "id": "color-bleeding",
+              "label": "Color bleeding"
+            },
+            {
+              "id": "fabric-damage",
+              "label": "Fabric damage"
+            },
+            {
+              "id": "other",
+              "label": "Other"
+            }
+          ],
+          "condition": "Preventing damage selected",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "any",
+            "questionId": "care",
+            "ids": [
+              "preventing-damage"
+            ]
+          }
+        },
+        {
+          "id": "stain-method",
+          "prompt": "What do you currently do when you stain something?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "google-it",
+              "label": "Google it"
+            },
+            {
+              "id": "ask-someone",
+              "label": "Ask someone"
+            },
+            {
+              "id": "use-a-stain-remover",
+              "label": "Use a stain remover"
+            },
+            {
+              "id": "wash-it-immediately",
+              "label": "Wash it immediately"
+            },
+            {
+              "id": "ignore-it",
+              "label": "Ignore it"
+            },
+            {
+              "id": "other",
+              "label": "Other"
+            }
+          ],
+          "condition": "Removing stains selected",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "any",
+            "questionId": "care",
+            "ids": [
+              "removing-stains"
+            ]
+          }
+        },
+        {
+          "id": "repair-action",
+          "prompt": "What do you usually do with clothing you no longer wear?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "keep-it",
+              "label": "Keep it"
+            },
+            {
+              "id": "alter-or-repair-it",
+              "label": "Alter or repair it"
+            },
+            {
+              "id": "give-it-away",
+              "label": "Give it away"
+            },
+            {
+              "id": "donate-it",
+              "label": "Donate it"
+            },
+            {
+              "id": "sell-it",
+              "label": "Sell it"
+            },
+            {
+              "id": "discard-it",
+              "label": "Discard it"
+            }
+          ],
+          "condition": "Repairs & alterations selected",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "any",
+            "questionId": "care",
+            "ids": [
+              "repairs-alterations"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "style-science",
+      "section": "The science of my style",
+      "prompt": "If your wardrobe could tell you something about yourself, what would you want to know?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "my-wardrobe-favorites",
+          "label": "My wardrobe favorites",
+          "image": "/research/assets/insight-favorites.webp",
+          "description": "What I actually wear most."
+        },
+        {
+          "id": "my-forgotten-treasures",
+          "label": "My forgotten treasures",
+          "image": "/research/assets/insight-forgotten.webp",
+          "description": "Clothes I rarely wear."
+        },
+        {
+          "id": "my-color-dna",
+          "label": "My color DNA",
+          "image": "/research/assets/insight-color.webp",
+          "description": "Colors I buy versus actually wear."
+        },
+        {
+          "id": "my-style-identity",
+          "label": "My style identity",
+          "image": "/research/assets/insight-identity.webp",
+          "description": "Aesthetics, silhouettes and fabrics that define me."
+        },
+        {
+          "id": "my-most-versatile-pieces",
+          "label": "My most versatile pieces",
+          "description": "Garments that work with the most outfits.",
+          "image": "/research/assets/insight-versatile.webp"
+        },
+        {
+          "id": "my-signature-combinations",
+          "label": "My signature combinations",
+          "description": "Clothes and accessories I naturally wear together.",
+          "image": "/research/assets/insight-signature.webp"
+        },
+        {
+          "id": "unexpected-outfit-combinations",
+          "label": "Unexpected outfit combinations",
+          "image": "/research/assets/insight-combinations.webp",
+          "description": "New ways to combine things I already own."
+        },
+        {
+          "id": "was-it-worth-it",
+          "label": "Was it worth it?",
+          "image": "/research/assets/insight-value.webp",
+          "description": "Cost per wear and best or worst purchases."
+        },
+        {
+          "id": "my-shopping-vs-dressing-identity",
+          "label": "My shopping vs. dressing identity",
+          "image": "/research/assets/insight-shopping.webp",
+          "description": "Whether what I buy reflects what I wear."
+        },
+        {
+          "id": "my-wardrobe-gaps",
+          "label": "My wardrobe gaps",
+          "description": "What would make my wardrobe more versatile.",
+          "image": "/research/assets/insight-gaps.webp"
+        },
+        {
+          "id": "my-style-evolution",
+          "label": "My style evolution",
+          "image": "/research/assets/insight-evolution.webp",
+          "description": "How my personal style changes over time."
+        },
+        {
+          "id": "my-wardrobe-composition",
+          "label": "My wardrobe composition",
+          "description": "Brands, fabrics, categories and patterns.",
+          "image": "/research/assets/insight-composition.webp"
+        },
+        {
+          "id": "my-sustainable-wardrobe",
+          "label": "My sustainable wardrobe",
+          "description": "How much I reuse, repair and make the most of what I own.",
+          "image": "/research/assets/insight-sustainable.webp"
+        },
+        {
+          "id": "my-fashion-memories",
+          "label": "My fashion memories",
+          "description": "Outfits connected to people, places and experiences.",
+          "image": "/research/assets/insight-fashion-memories.webp"
+        },
+        {
+          "id": "my-wardrobe-wrapped",
+          "label": "My wardrobe wrapped",
+          "description": "A monthly or annual wardrobe celebration.",
+          "image": "/research/assets/insight-wrapped.webp"
+        },
+        {
+          "id": "none-of-these",
+          "label": "None of these",
+          "description": "",
+          "exclusive": true
+        }
+      ],
+      "followups": [
+        {
+          "id": "insight-cadence",
+          "prompt": "How often would you be interested in personalized wardrobe discoveries?",
+          "type": "single",
+          "options": [
+            {
+              "id": "daily",
+              "label": "Daily"
+            },
+            {
+              "id": "weekly",
+              "label": "Weekly"
+            },
+            {
+              "id": "monthly",
+              "label": "Monthly"
+            },
+            {
+              "id": "seasonally",
+              "label": "Seasonally"
+            },
+            {
+              "id": "annually",
+              "label": "Annually"
+            },
+            {
+              "id": "only-when-i-request-them",
+              "label": "Only when I request them"
+            },
+            {
+              "id": "not-interested",
+              "label": "Not interested"
+            }
+          ],
+          "condition": "has interest",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "style-science",
+            "ids": [
+              "none-of-these"
+            ]
+          }
+        },
+        {
+          "id": "insight-format",
+          "prompt": "Which kinds of discoveries would you prefer?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "practical-recommendations-i-can-act-on",
+              "label": "Practical recommendations I can act on"
+            },
+            {
+              "id": "interesting-facts-about-my-wardrobe",
+              "label": "Interesting facts about my wardrobe"
+            },
+            {
+              "id": "visual-reports-and-fashion-stories",
+              "label": "Visual reports and fashion stories"
+            },
+            {
+              "id": "outfit-inspiration",
+              "label": "Outfit inspiration"
+            },
+            {
+              "id": "a-mixture-of-all-of-these",
+              "label": "A mixture of all of these",
+              "exclusive": true
+            }
+          ],
+          "condition": "has interest",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "style-science",
+            "ids": [
+              "none-of-these"
+            ]
+          }
+        }
+      ],
+      "rankingPrompt": "Now, what would you most like to discover?"
+    },
+    {
+      "id": "wardrobe-build",
+      "section": "The science of my style",
+      "prompt": "How would you prefer to build your digital wardrobe?",
+      "type": "multi",
+      "optional": true,
+      "rankable": true,
+      "options": [
+        {
+          "id": "import-online-purchases",
+          "label": "Import online purchases",
+          "image": "/research/assets/build-import.webp"
+        },
+        {
+          "id": "photograph-my-clothes",
+          "label": "Photograph my clothes",
+          "image": "/research/assets/build-photo.webp"
+        },
+        {
+          "id": "use-existing-photos",
+          "label": "Use existing photos",
+          "image": "/research/assets/build-existing.webp"
+        },
+        {
+          "id": "describe-my-clothes",
+          "label": "Describe my clothes",
+          "image": "/research/assets/build-describe.webp"
+        },
+        {
+          "id": "add-items-gradually-as-i-wear-them",
+          "label": "Add items gradually as I wear them",
+          "image": "/research/assets/build-gradually.webp"
+        },
+        {
+          "id": "scan-clothing-labels",
+          "label": "Scan clothing labels",
+          "image": "/research/assets/build-scan-labels.webp"
+        },
+        {
+          "id": "i-wouldn-t-want-to-build-a-digital-wardrobe",
+          "label": "I wouldn’t want to build a digital wardrobe",
+          "image": "/research/assets/build-none.webp",
+          "exclusive": true
+        }
+      ],
+      "followups": [
+        {
+          "id": "email-comfort",
+          "prompt": "How comfortable would you be optionally connecting your email to import clothing purchase details?",
+          "type": "single",
+          "options": [
+            {
+              "id": "very-comfortable",
+              "label": "Very comfortable"
+            },
+            {
+              "id": "somewhat-comfortable",
+              "label": "Somewhat comfortable"
+            },
+            {
+              "id": "unsure",
+              "label": "Unsure"
+            },
+            {
+              "id": "somewhat-uncomfortable",
+              "label": "Somewhat uncomfortable"
+            },
+            {
+              "id": "very-uncomfortable",
+              "label": "Very uncomfortable"
+            }
+          ],
+          "condition": "Import online purchases selected",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "any",
+            "questionId": "wardrobe-build",
+            "ids": [
+              "import-online-purchases"
+            ]
+          }
+        },
+        {
+          "id": "setup-time",
+          "prompt": "How much time would you realistically spend setting up your digital wardrobe?",
+          "type": "single",
+          "options": [
+            {
+              "id": "under-5-minutes",
+              "label": "Under 5 minutes"
+            },
+            {
+              "id": "5-10-minutes",
+              "label": "5–10 minutes"
+            },
+            {
+              "id": "10-30-minutes",
+              "label": "10–30 minutes"
+            },
+            {
+              "id": "over-30-minutes",
+              "label": "Over 30 minutes"
+            },
+            {
+              "id": "i-d-add-things-gradually-over-time",
+              "label": "I’d add things gradually over time"
+            },
+            {
+              "id": "none",
+              "label": "None"
+            }
+          ],
+          "condition": "always",
+          "optional": true,
+          "rankable": false,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "wardrobe-build",
+            "ids": [
+              "i-wouldn-t-want-to-build-a-digital-wardrobe"
+            ]
+          }
+        },
+        {
+          "id": "setup-reward",
+          "prompt": "What would make the setup effort worthwhile?",
+          "type": "multi",
+          "options": [
+            {
+              "id": "a-beautiful-visual-closet",
+              "label": "A beautiful visual closet"
+            },
+            {
+              "id": "immediate-outfit-ideas",
+              "label": "Immediate outfit ideas"
+            },
+            {
+              "id": "finding-forgotten-clothes",
+              "label": "Finding forgotten clothes"
+            },
+            {
+              "id": "personalized-wardrobe-insights",
+              "label": "Personalized wardrobe insights"
+            },
+            {
+              "id": "better-organization",
+              "label": "Better organization"
+            },
+            {
+              "id": "something-else",
+              "label": "Something else"
+            }
+          ],
+          "condition": "interested in building",
+          "optional": true,
+          "rankable": true,
+          "showWhen": {
+            "op": "someExcept",
+            "questionId": "wardrobe-build",
+            "ids": [
+              "i-wouldn-t-want-to-build-a-digital-wardrobe"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eddie-finale",
+      "section": "A moment with Eddie",
+      "prompt": "Anything else you want us to know?",
+      "type": "text",
+      "optional": true,
+      "rankable": false,
+      "options": [],
+      "followups": [],
+      "heading": "Darling, the floor is yours.",
+      "hint": "Wardrobe woes, fashion confessions, brilliant ideas, little annoyances. We’re all ears.",
+      "image": "/research/assets/eddie-microphone.webp"
+    }
+  ],
+  "postSubmit": {
+    "prompt": "Would you like to help shape the future of Nothing to Wear?",
+    "options": [
+      "Beta testing",
+      "Customer interviews",
+      "NTW updates",
+      "Not right now"
+    ],
+    "waitlistUrl": "https://nothingtowear-waitlist.app/"
+  }
+}

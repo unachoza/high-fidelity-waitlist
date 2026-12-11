@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import LandingPage from "./pages/LandingPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import ResearchPage from "./pages/ResearchPage";
 
 function subscribe(callback: () => void) {
 	window.addEventListener("hashchange", callback);
@@ -19,11 +20,12 @@ function getHash() {
 
 function App() {
 	const hash = useSyncExternalStore(subscribe, getHash);
+	const isResearch = hash === "#research" || hash.startsWith("#research?");
 
 	return (
 		<>
-			{hash === "#privacy" ? <PrivacyPolicy /> : <LandingPage />}
-			<Analytics />
+			{isResearch ? <ResearchPage /> : hash === "#privacy" ? <PrivacyPolicy /> : <LandingPage />}
+			{!isResearch && <Analytics />}
 		</>
 	);
 }
