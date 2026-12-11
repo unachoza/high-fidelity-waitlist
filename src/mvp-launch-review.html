@@ -1,0 +1,459 @@
+<title>Nothing To Wear — Launch UX Review</title>
+<style>
+:root{
+  --bg:#faf7f2; --card:#ffffff; --ink:#2e2118; --ink-2:#5c4a3b; --muted:#8a7767;
+  --line:#e7ddd0; --accent:#a95c3d; --accent-soft:#f0e2d8;
+  --crit:#b3382c; --warn:#b07818; --good:#2e8248;
+  --h1:#f0d9cc; --h2:#dfae94; --h3:#c98362; --h4:#a95c3d; --h5:#7e3d24;
+  --radar:#a95c3d; --radar-fill:rgba(169,92,61,.16);
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#1d1712; --card:#28201a; --ink:#efe6dc; --ink-2:#cbb9a9; --muted:#9d8977;
+  --line:#3a2f26; --accent:#d08a6b; --accent-soft:#3b2b21;
+  --crit:#d4674f; --warn:#b98431; --good:#3f9a5f;
+  --h1:#3a2b21; --h2:#5c3d2a; --h3:#8a5236; --h4:#c17352; --h5:#e5a184;
+  --radar:#d08a6b; --radar-fill:rgba(208,138,107,.18);
+}}
+:root[data-theme="dark"]{
+  --bg:#1d1712; --card:#28201a; --ink:#efe6dc; --ink-2:#cbb9a9; --muted:#9d8977;
+  --line:#3a2f26; --accent:#d08a6b; --accent-soft:#3b2b21;
+  --crit:#d4674f; --warn:#b98431; --good:#3f9a5f;
+  --h1:#3a2b21; --h2:#5c3d2a; --h3:#8a5236; --h4:#c17352; --h5:#e5a184;
+  --radar:#d08a6b; --radar-fill:rgba(208,138,107,.18);
+}
+:root[data-theme="light"]{
+  --bg:#faf7f2; --card:#ffffff; --ink:#2e2118; --ink-2:#5c4a3b; --muted:#8a7767;
+  --line:#e7ddd0; --accent:#a95c3d; --accent-soft:#f0e2d8;
+  --crit:#b3382c; --warn:#b07818; --good:#2e8248;
+  --h1:#f0d9cc; --h2:#dfae94; --h3:#c98362; --h4:#a95c3d; --h5:#7e3d24;
+  --radar:#a95c3d; --radar-fill:rgba(169,92,61,.16);
+}
+html{background:var(--bg)}
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);margin:0;padding:0 20px 96px}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,.serif{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif}
+h1{font-size:2.1rem;line-height:1.15;font-weight:600;margin:.2em 0 .15em;text-wrap:balance}
+h1 em{color:var(--accent);font-style:italic}
+h2{font-size:1.45rem;font-weight:600;margin:0 0 .35em;text-wrap:balance}
+h3{font-size:1.02rem;margin:1.4em 0 .4em}
+p{margin:.55em 0;max-width:70ch}
+section{margin:56px 0}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+.masthead{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+.meta{color:var(--muted);font-size:.88rem;display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.lede{color:var(--ink-2);font-size:1.06rem;max-width:64ch}
+.verdict{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:28px;overflow:hidden}
+.verdict>div{flex:1 1 180px;padding:18px 22px;border-right:1px solid var(--line)}
+.verdict>div:last-child{border-right:none}
+.verdict .big{font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;font-family:Georgia,serif}
+.verdict .lab{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.verdict .sub{font-size:.85rem;color:var(--ink-2)}
+.go{color:var(--warn);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tablewrap table{min-width:640px}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.p0{background:var(--crit);color:#fff}
+.p1{background:var(--warn);color:#fff}
+.p2{background:var(--good);color:#fff}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;color:var(--ink-2);background:var(--accent-soft);border-radius:6px;padding:1px 8px;white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+ul{padding-left:1.15em;max-width:72ch}
+li{margin:.35em 0}
+li::marker{color:var(--accent)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin-top:0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0;overflow-x:auto}
+.fig figcaption{font-size:.82rem;color:var(--muted);margin-top:10px;max-width:70ch}
+figure{margin:0}
+svg text{font-family:system-ui,sans-serif}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:1.6em;position:relative}
+.check li::before{content:"◻";position:absolute;left:0;color:var(--accent)}
+.rec{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0}
+.rec h3{margin:0 0 2px}
+.rec .facts{font-size:.8rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 6px}
+.rec p{margin:.3em 0;font-size:.92rem;color:var(--ink-2)}
+kbd,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--accent-soft);border-radius:4px;padding:1px 5px}
+.footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:18px;margin-top:64px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: no-preference){ .verdict{animation:fade .5s ease-out} @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}} }
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Launch UX Review · Founding Members Beta</p>
+  <h1>Nothing To Wear — <em>ready, with conditions</em></h1>
+  <p class="lede">Hands-on review of the Tight-MVP build (main + PR #152) at 375×812, walking every core journey a first-time tester will take: tour → sign-in → closet → add → search → care → email import.</p>
+  <div class="meta"><span>2026-07-20</span><span>Build v0.9.0</span><span>Scope: Inventory · Gmail Import · Search · Care · Onboarding · Bottom nav</span></div>
+
+  <div class="verdict" role="group" aria-label="Verdict summary">
+    <div><div class="lab">Overall UX</div><div class="big num">6.4<span style="font-size:1rem;color:var(--muted)">/10</span></div><div class="sub">Strong shell, leaky interior</div></div>
+    <div><div class="lab">Launch confidence</div><div class="big go">Conditional&nbsp;go</div><div class="sub">Ship after the four P0 fixes — all are &lt; 1 day each</div></div>
+    <div><div class="lab">Best surface</div><div class="big" style="font-size:1.2rem;padding-top:8px">Onboarding</div><div class="sub">4-screen tour is genuinely good — calm, fast, skippable</div></div>
+    <div><div class="lab">Riskiest surface</div><div class="big" style="font-size:1.2rem;padding-top:8px">Manual Add</div><div class="sub">9 steps, no way out, silent data loss</div></div>
+  </div>
+</header>
+
+<section>
+  <p class="eyebrow">Executive summary</p>
+  <h2>The tour sells the product in 30 seconds. The product then undermines it in three places.</h2>
+  <p>The new onboarding (PR #152) is the strongest work in the app: a first-time user understands what the product does by screen 2 and is inside the closet in under a minute, with a graceful skip at every gate. Visual identity is confident and consistent — until it isn't (Care tab). The three things most likely to hurt beta activation are all inside the product, not the funnel:</p>
+  <div class="cols">
+    <div class="card"><h3 style="color:var(--good)">Top strengths</h3>
+      <ul>
+        <li>4-screen value tour with real skip paths and the NavPreviewStrip payoff</li>
+        <li>"Unverified app" reassurance copy at the exact moment of fear</li>
+        <li>Import funnel states: progress, skeletons, stage badges, plain-language errors with Reconnect/Retry (#151, #153)</li>
+        <li>Item detail modal: composition bar, care chips, clean hierarchy</li>
+        <li>Contrast and tap targets pass: 7:1 nav labels, 52px FAB, 59px tabs</li>
+      </ul>
+    </div>
+    <div class="card"><h3 style="color:var(--crit)">Top concerns</h3>
+      <ul>
+        <li>Demo closet is unlabeled — a new user lands on a stranger's clothes, and the edit form leaks a raw <code>ISDEMO: True</code> field</li>
+        <li>Manual Add is a 9-step wizard with <strong>no cancel button</strong>; tapping any nav tab silently destroys progress</li>
+        <li>Out-of-scope Status/Location features leak into the edit form, search filters, and a cryptic "Borders: Off" toggle</li>
+        <li>The drawer is a second, contradictory nav ("View All", "Fabric Guide", "Back to Carousel") with destructive "Clear Closet" mid-menu</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Priority matrix</p>
+  <h2>Highest-value findings</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Priority</th><th>Issue</th><th>User impact</th><th>Effort</th><th>Recommendation</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill p0">P0</span></td><td><strong>1 · Demo items unlabeled + <code>ISDEMO</code> field in edit form</strong></td><td>First-session trust. "Whose clothes are these?" is the first question every tester will ask; the raw flag looks broken.</td><td>S</td><td>Add a "Sample" chip on demo cards + one-line banner with "Clear samples". Strip <code>isDemo</code> from the edit form field list.</td></tr>
+      <tr><td><span class="pill p0">P0</span></td><td><strong>2 · Add wizard has no exit and loses work silently</strong></td><td>Dead end on a core journey. Only escape is the nav bar, which discards all 9 steps without warning.</td><td>S</td><td>Add a visible ✕ with "Discard item?" confirm. Keep draft state per session if cheap.</td></tr>
+      <tr><td><span class="pill p0">P0</span></td><td><strong>3 · Status/Location scope leaks</strong></td><td>Confusion + support load. Edit form shows clean/dirty/on-loan dropdown; filters show Status &amp; Location; Search shows "Borders: Off".</td><td>S</td><td>Gate the edit-form status row, both filter dimensions, and the Borders toggle behind the same profile flag that hides the rest of E2.</td></tr>
+      <tr><td><span class="pill p0">P0</span></td><td><strong>4 · Consent banner covers the tour's primary CTA</strong></td><td>The very first tap a user wants to make is hidden behind Accept/Decline on a 375px screen.</td><td>S</td><td>Reserve bottom space for the banner or move it after the first tour screen.</td></tr>
+      <tr><td><span class="pill p1">P1</span></td><td><strong>5 · Drawer is a parallel nav with different names</strong></td><td>Breaks predictability: "View All"=Search, "Fabric Guide"=Care, "Back to Carousel"=Closet; "Clear Closet" (destructive) sits mid-list.</td><td>M</td><td>Cut drawer to: Sign in · Profile · Download/Upload · Account &amp; Data · version. Everything else lives in the bottom nav.</td></tr>
+      <tr><td><span class="pill p1">P1</span></td><td><strong>6 · Card-flip backs wrap mid-word and clip the CTA</strong></td><td>"Babat&#8203;on Pleate&#8203;d Pant" on every compact card; several cards can be flipped at once.</td><td>S</td><td><code>overflow-wrap: normal</code> + 2-line clamp; auto-close other flipped cards.</td></tr>
+      <tr><td><span class="pill p1">P1</span></td><td><strong>7 · Gmail reassurance exists only inside onboarding</strong></td><td>Users who skipped sign-in hit the scarier second OAuth from the Email tab with no "unverified app" heads-up.</td><td>S</td><td>Reuse the Heads-up copy block on the Email connect card and Profile sign-in.</td></tr>
+      <tr><td><span class="pill p1">P1</span></td><td><strong>8 · Care tab is a different product</strong></td><td>Black/gold editorial compendium breaks the cream/terracotta identity and buries "how do I wash MY dress" under 30+ fibers.</td><td>M</td><td>Keep the compendium, but open Care with a task-first header restyled in app tokens; link items → their fabric entries.</td></tr>
+      <tr><td><span class="pill p2">P2</span></td><td><strong>9 · Add-form steps: text-only color list, "Age" label, photo last</strong></td><td>Perceived effort; checkbox list collides with Back/Next buttons.</td><td>M</td><td>Color swatches, rename "Age"→"Purchased", move Photo to step 1 (it's the motivating step), fix overflow.</td></tr>
+      <tr><td><span class="pill p2">P2</span></td><td><strong>10 · Edit form is a flat field dump</strong></td><td>Plain-text purchase date, no photo affordance, labels not associated with inputs.</td><td>M</td><td>Date input, photo row, <code>&lt;label for&gt;</code> wiring. Fine to land during beta.</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 400" role="img" aria-label="Impact versus effort scatter plot of the ten findings. High impact low effort quadrant holds findings 1 through 4 and 6 and 7.">
+      <line x1="70" y1="20" x2="70" y2="340" stroke="var(--line)" stroke-width="1"/>
+      <line x1="70" y1="340" x2="730" y2="340" stroke="var(--line)" stroke-width="1"/>
+      <line x1="400" y1="20" x2="400" y2="340" stroke="var(--line)" stroke-dasharray="4 4"/>
+      <line x1="70" y1="180" x2="730" y2="180" stroke="var(--line)" stroke-dasharray="4 4"/>
+      <text x="66" y="30" text-anchor="end" font-size="11" fill="var(--muted)">High impact</text>
+      <text x="66" y="336" text-anchor="end" font-size="11" fill="var(--muted)">Low</text>
+      <text x="75" y="360" font-size="11" fill="var(--muted)">Low effort</text>
+      <text x="730" y="360" text-anchor="end" font-size="11" fill="var(--muted)">High effort</text>
+      <text x="90" y="44" font-size="11" font-weight="700" fill="var(--accent)">DO FIRST</text>
+      <!-- dots: x=effort, y=impact -->
+      <g font-size="11" fill="var(--ink)">
+        <circle cx="150" cy="60"  r="9" fill="var(--crit)"/><text x="150" y="64" text-anchor="middle" fill="#fff" font-weight="700">1</text><text x="166" y="64">Demo data / ISDEMO</text>
+        <circle cx="130" cy="95"  r="9" fill="var(--crit)"/><text x="130" y="99" text-anchor="middle" fill="#fff" font-weight="700">2</text><text x="146" y="99">Add-form exit</text>
+        <circle cx="205" cy="128" r="9" fill="var(--crit)"/><text x="205" y="132" text-anchor="middle" fill="#fff" font-weight="700">3</text><text x="221" y="132">Scope leaks</text>
+        <circle cx="112" cy="152" r="9" fill="var(--crit)"/><text x="112" y="156" text-anchor="middle" fill="#fff" font-weight="700">4</text><text x="128" y="156">Consent overlap</text>
+        <circle cx="452" cy="112" r="9" fill="var(--warn)"/><text x="452" y="116" text-anchor="middle" fill="#fff" font-weight="700">5</text><text x="468" y="116">Drawer nav</text>
+        <circle cx="145" cy="205" r="9" fill="var(--warn)"/><text x="145" y="209" text-anchor="middle" fill="#fff" font-weight="700">6</text><text x="161" y="209">Card-flip wrap</text>
+        <circle cx="175" cy="240" r="9" fill="var(--warn)"/><text x="175" y="244" text-anchor="middle" fill="#fff" font-weight="700">7</text><text x="191" y="244">OAuth reassurance</text>
+        <circle cx="560" cy="150" r="9" fill="var(--warn)"/><text x="560" y="154" text-anchor="middle" fill="#fff" font-weight="700">8</text><text x="576" y="154">Care identity</text>
+        <circle cx="480" cy="252" r="9" fill="var(--good)"/><text x="480" y="256" text-anchor="middle" fill="#fff" font-weight="700">9</text><text x="496" y="256">Form steps</text>
+        <circle cx="520" cy="292" r="9" fill="var(--good)"/><text x="520" y="296" text-anchor="middle" fill="#fff" font-weight="700">10</text><text x="538" y="296">Edit form</text>
+      </g>
+    </svg>
+    <figcaption>Findings 1–4, 6, 7 sit in the do-first quadrant: small CSS/flag/copy changes with first-session impact. Numbers match the table above.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <p class="eyebrow">UX scorecard</p>
+  <h2>Scores</h2>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+  <figure class="fig" style="flex:1 1 340px;margin:0">
+    <svg viewBox="0 0 420 380" role="img" aria-label="Radar chart of eight UX scores, listed in the adjacent table.">
+      <g transform="translate(210,195)">
+        <!-- rings -->
+        <g fill="none" stroke="var(--line)">
+          <polygon points="0,-140 99,-99 140,0 99,99 0,140 -99,99 -140,0 -99,-99"/>
+          <polygon points="0,-105 74,-74 105,0 74,74 0,105 -74,74 -105,0 -74,-74"/>
+          <polygon points="0,-70 49,-49 70,0 49,49 0,70 -49,49 -70,0 -49,-49"/>
+          <polygon points="0,-35 25,-25 35,0 25,25 0,35 -25,25 -35,0 -25,-25"/>
+        </g>
+        <!-- data: MVP5 Onb8 Nav6 Journey6 A11y7 Empty7 Polish6 Beta6.5 ; r = score*14 -->
+        <polygon points="0,-70 79.2,-79.2 84,0 59.4,59.4 0,98 -69.3,69.3 -84,0 -64.3,-64.3"
+                 fill="var(--radar-fill)" stroke="var(--radar)" stroke-width="2" stroke-linejoin="round"/>
+        <g fill="var(--radar)">
+          <circle cx="0" cy="-70" r="4"/><circle cx="79.2" cy="-79.2" r="4"/><circle cx="84" cy="0" r="4"/>
+          <circle cx="59.4" cy="59.4" r="4"/><circle cx="0" cy="98" r="4"/><circle cx="-69.3" cy="69.3" r="4"/>
+          <circle cx="-84" cy="0" r="4"/><circle cx="-64.3" cy="-64.3" r="4"/>
+        </g>
+        <g font-size="11.5" fill="var(--ink-2)">
+          <text x="0" y="-152" text-anchor="middle">MVP Focus <tspan font-weight="700" fill="var(--ink)">5</tspan></text>
+          <text x="112" y="-108" text-anchor="start">Onboarding <tspan font-weight="700" fill="var(--ink)">8</tspan></text>
+          <text x="150" y="4" text-anchor="start">Navigation <tspan font-weight="700" fill="var(--ink)">6</tspan></text>
+          <text x="112" y="116" text-anchor="start">Journey <tspan font-weight="700" fill="var(--ink)">6</tspan></text>
+          <text x="0" y="162" text-anchor="middle">A11y <tspan font-weight="700" fill="var(--ink)">7</tspan></text>
+          <text x="-112" y="116" text-anchor="end">Empty States <tspan font-weight="700" fill="var(--ink)">7</tspan></text>
+          <text x="-150" y="4" text-anchor="end">Polish <tspan font-weight="700" fill="var(--ink)">6</tspan></text>
+          <text x="-112" y="-108" text-anchor="end">Beta Ready <tspan font-weight="700" fill="var(--ink)">6.5</tspan></text>
+        </g>
+      </g>
+    </svg>
+  </figure>
+  <div class="tablewrap" style="flex:1 1 300px"><table style="min-width:0">
+    <thead><tr><th>Area</th><th class="num">Score</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>MVP Focus</td><td class="num"><strong>5</strong></td><td>Scope leaks + drawer power features dilute three-feature story</td></tr>
+      <tr><td>Onboarding</td><td class="num"><strong>8</strong></td><td>Best-in-class for a beta; consent overlap costs a point</td></tr>
+      <tr><td>Navigation</td><td class="num"><strong>6</strong></td><td>Bottom nav is right; drawer contradicts it</td></tr>
+      <tr><td>User Journey</td><td class="num"><strong>6</strong></td><td>Import path polished; Add path hostile</td></tr>
+      <tr><td>Accessibility</td><td class="num"><strong>7</strong></td><td>Contrast/targets/focus good; form labels + div step-tabs lag</td></tr>
+      <tr><td>Empty States</td><td class="num"><strong>7</strong></td><td>Import + search zero-states strong; closet never empty (demo)</td></tr>
+      <tr><td>Product Polish</td><td class="num"><strong>6</strong></td><td>Detail modal high; card backs, form overlap, title/✕ collision low</td></tr>
+      <tr><td><strong>Overall Beta Readiness</strong></td><td class="num"><strong>6.5</strong></td><td>Go after P0s</td></tr>
+    </tbody>
+  </table></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Journeys</p>
+  <h2>Where testers will fall out</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 780 330" role="img" aria-label="Expected first-session funnel: open app 100%, finish tour 88%, sign in with Google 60%, connect Gmail 45%, see import results 34%, import first item 26%, return next day 15%.">
+      <g font-size="12">
+        <g><rect x="180" y="16"  width="520" height="26" rx="4" fill="var(--h4)"/><text x="172" y="34" text-anchor="end" fill="var(--ink)">Open app</text><text x="708" y="34" fill="var(--muted)" class="num">100%</text></g>
+        <g><rect x="180" y="58"  width="458" height="26" rx="4" fill="var(--h4)"/><text x="172" y="76" text-anchor="end" fill="var(--ink)">Finish tour</text><text x="646" y="76" fill="var(--muted)" class="num">~88%</text></g>
+        <g><rect x="180" y="100" width="312" height="26" rx="4" fill="var(--h4)"/><text x="172" y="118" text-anchor="end" fill="var(--ink)">Sign in with Google</text><text x="500" y="118" fill="var(--muted)" class="num">~60%</text></g>
+        <g><rect x="180" y="142" width="234" height="26" rx="4" fill="var(--h4)"/><text x="172" y="160" text-anchor="end" fill="var(--ink)">Connect Gmail</text><text x="422" y="160" fill="var(--muted)" class="num">~45%</text></g>
+        <g><rect x="180" y="184" width="177" height="26" rx="4" fill="var(--h4)"/><text x="172" y="202" text-anchor="end" fill="var(--ink)">Import results shown</text><text x="365" y="202" fill="var(--muted)" class="num">~34%</text></g>
+        <g><rect x="180" y="226" width="135" height="26" rx="4" fill="var(--h4)"/><text x="172" y="244" text-anchor="end" fill="var(--ink)">First item imported</text><text x="323" y="244" fill="var(--muted)" class="num">~26%</text></g>
+        <g><rect x="180" y="268" width="78"  height="26" rx="4" fill="var(--h4)"/><text x="172" y="286" text-anchor="end" fill="var(--ink)">Return next day</text><text x="266" y="286" fill="var(--muted)" class="num">~15%</text></g>
+      </g>
+      <g font-size="11" fill="var(--crit)">
+        <text x="560" y="55">▼ consent banner over CTA</text>
+        <text x="520" y="97">▼ "unverified app" fear — copy helps</text>
+        <text x="440" y="139">▼ second identical Google OAuth</text>
+        <text x="390" y="181">▼ ~20s metadata fetch — progress helps</text>
+        <text x="340" y="223">▼ parser misses → empty list</text>
+        <text x="290" y="265">▼ demo clutter hides "my" closet</text>
+      </g>
+    </svg>
+    <figcaption>Percentages are planning estimates to pressure-test against PostHog once the funnel events (<code>onboarding_step_*</code>, <code>import_started</code>, <code>import_results_shown</code>, <code>import_finished</code>) start flowing — the shape, not the numbers, is the claim. The two biggest cliffs are both OAuth moments.</figcaption>
+  </figure>
+
+  <h3>Journey notes</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Journey</th><th>Verdict</th><th>What I hit</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sign in</strong></td><td><span class="tag">Good</span></td><td>Clear value framing ("Save your closet"), honest unverified-app note, first-class skip ("keep my closet on this device"). Profile view offers a clean second chance after skipping.</td></tr>
+      <tr><td><strong>Gmail import</strong></td><td><span class="tag">Good, gated</span></td><td>Connect card explains the why. States are covered: searching, skeleton preview, stage badges, plain-language errors, zero-state with "Open Advanced Search". Risk is upstream: the second OAuth and inbox parser coverage.</td></tr>
+      <tr><td><strong>Manual add</strong></td><td><span class="tag" style="background:var(--crit);color:#fff">Hostile</span></td><td>9 steps (Category → Color → Size → Brand → Material → Occasion → Age → Care → Photo), no cancel, no name/price step visible, silent abandon via nav. Checkbox color list collides with Back/Next.</td></tr>
+      <tr><td><strong>Search</strong></td><td><span class="tag">Good</span></td><td>Fast, count feedback ("Showing 13 of 13"), useful zero-state, 10 sort options (plenty). "Borders: Off" is the one mystery control.</td></tr>
+      <tr><td><strong>Edit item</strong></td><td><span class="tag">Rough</span></td><td>Detail modal is the polish high point; the edit form behind it is a flat field dump with <code>ISDEMO</code>, a status dropdown that shouldn't exist in beta, text-field date, and a title that runs under the ✕.</td></tr>
+      <tr><td><strong>Care guide</strong></td><td><span class="tag">Disconnected</span></td><td>Item cards → care chips works. The Care tab itself is a gorgeous standalone encyclopedia that never mentions the user's closet.</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 780 300" role="img" aria-label="Heatmap of confusion likelihood by screen and moment. Highest: Add form exiting, Drawer finding things, Email tab second OAuth, Closet first arrival.">
+      <g font-size="12" fill="var(--ink-2)">
+        <text x="150" y="38" text-anchor="end">Tour</text>
+        <text x="150" y="70" text-anchor="end">Sign-in</text>
+        <text x="150" y="102" text-anchor="end">Closet</text>
+        <text x="150" y="134" text-anchor="end">Add form</text>
+        <text x="150" y="166" text-anchor="end">Search</text>
+        <text x="150" y="198" text-anchor="end">Care</text>
+        <text x="150" y="230" text-anchor="end">Email</text>
+        <text x="150" y="262" text-anchor="end">Drawer</text>
+      </g>
+      <g font-size="11" fill="var(--muted)">
+        <text x="255" y="16" text-anchor="middle">Arriving</text>
+        <text x="455" y="16" text-anchor="middle">Doing the task</text>
+        <text x="655" y="16" text-anchor="middle">Leaving / recovering</text>
+      </g>
+      <!-- cells: score 1-5 → ramp h1..h5; label each -->
+      <g font-size="11" text-anchor="middle">
+        <rect x="160" y="24" width="190" height="24" rx="3" fill="var(--h2)"/><text x="255" y="40" fill="var(--ink)">2 · CTA hidden by consent</text>
+        <rect x="360" y="24" width="190" height="24" rx="3" fill="var(--h1)"/><text x="455" y="40" fill="var(--ink)">1</text>
+        <rect x="560" y="24" width="190" height="24" rx="3" fill="var(--h1)"/><text x="655" y="40" fill="var(--ink)">1</text>
+        <rect x="160" y="56" width="190" height="24" rx="3" fill="var(--h1)"/><text x="255" y="72" fill="var(--ink)">1</text>
+        <rect x="360" y="56" width="190" height="24" rx="3" fill="var(--h3)"/><text x="455" y="72" fill="var(--ink)">3 · Google warning</text>
+        <rect x="560" y="56" width="190" height="24" rx="3" fill="var(--h1)"/><text x="655" y="72" fill="var(--ink)">1</text>
+        <rect x="160" y="88" width="190" height="24" rx="3" fill="var(--h4)"/><text x="255" y="104" fill="#fff">4 · whose clothes?</text>
+        <rect x="360" y="88" width="190" height="24" rx="3" fill="var(--h2)"/><text x="455" y="104" fill="var(--ink)">2 · flip vs open</text>
+        <rect x="560" y="88" width="190" height="24" rx="3" fill="var(--h1)"/><text x="655" y="104" fill="var(--ink)">1</text>
+        <rect x="160" y="120" width="190" height="24" rx="3" fill="var(--h2)"/><text x="255" y="136" fill="var(--ink)">2</text>
+        <rect x="360" y="120" width="190" height="24" rx="3" fill="var(--h3)"/><text x="455" y="136" fill="var(--ink)">3 · 9 steps, "Age"</text>
+        <rect x="560" y="120" width="190" height="24" rx="3" fill="var(--h5)"/><text x="655" y="136" fill="#fff">5 · no exit</text>
+        <rect x="160" y="152" width="190" height="24" rx="3" fill="var(--h1)"/><text x="255" y="168" fill="var(--ink)">1</text>
+        <rect x="360" y="152" width="190" height="24" rx="3" fill="var(--h2)"/><text x="455" y="168" fill="var(--ink)">2 · "Borders: Off"</text>
+        <rect x="560" y="152" width="190" height="24" rx="3" fill="var(--h1)"/><text x="655" y="168" fill="var(--ink)">1</text>
+        <rect x="160" y="184" width="190" height="24" rx="3" fill="var(--h3)"/><text x="255" y="200" fill="var(--ink)">3 · brand break</text>
+        <rect x="360" y="184" width="190" height="24" rx="3" fill="var(--h2)"/><text x="455" y="200" fill="var(--ink)">2 · where's MY item?</text>
+        <rect x="560" y="184" width="190" height="24" rx="3" fill="var(--h1)"/><text x="655" y="200" fill="var(--ink)">1</text>
+        <rect x="160" y="216" width="190" height="24" rx="3" fill="var(--h2)"/><text x="255" y="232" fill="var(--ink)">2</text>
+        <rect x="360" y="216" width="190" height="24" rx="3" fill="var(--h4)"/><text x="455" y="232" fill="#fff">4 · second OAuth</text>
+        <rect x="560" y="216" width="190" height="24" rx="3" fill="var(--h2)"/><text x="655" y="232" fill="var(--ink)">2</text>
+        <rect x="160" y="248" width="190" height="24" rx="3" fill="var(--h3)"/><text x="255" y="264" fill="var(--ink)">3 · duplicate nav</text>
+        <rect x="360" y="248" width="190" height="24" rx="3" fill="var(--h4)"/><text x="455" y="264" fill="#fff">4 · Clear Closet risk</text>
+        <rect x="560" y="248" width="190" height="24" rx="3" fill="var(--h1)"/><text x="655" y="264" fill="var(--ink)">1</text>
+      </g>
+      <g font-size="10.5" fill="var(--muted)"><text x="160" y="292">Confusion likelihood 1 (low) – 5 (high), from this walkthrough</text></g>
+    </svg>
+    <figcaption>Every cell ≥ 4 already has a P0/P1 fix in the matrix above.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <p class="eyebrow">Empty states</p>
+  <h2>Mostly strong — with one philosophical gap</h2>
+  <ul>
+    <li><strong>Import zero-state: excellent.</strong> Explains why ("every store words its emails differently"), suggests a concrete next step (search a sender), and offers an action (Open Advanced Search).</li>
+    <li><strong>Search zero-state: good.</strong> "No items match… try adjusting" plus a clear-search ✕. Could offer one-tap "Clear filters" when filters are the cause.</li>
+    <li><strong>Closet: never empty by design.</strong> The demo-seed + celebrate-then-offer-to-clear lifecycle (<code>demoLifecycle.ts</code>) is genuinely clever — but it only works if users know they're looking at samples <em>before</em> they add their first item. Right now the reveal happens too late (finding #1).</li>
+    <li><strong>Install step edge case:</strong> in a browser with no install prompt, the screen's only control is a ghost "Maybe later" — the primary action disappears. Fallback copy exists; give it a primary-styled "Done" instead.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">Accessibility</p>
+  <h2>Launch-level pass, three debts</h2>
+  <ul class="check">
+    <li><strong>Passing:</strong> nav label contrast 7.0:1; header 12.2:1; FAB 52×52px; tabs 75×59px; visible focus ring; <code>aria-current="page"</code> on tabs; <code>role="status"</code> on import loading; skeletons marked <code>aria-hidden</code>.</li>
+    <li><strong>Debt 1 — form labels:</strong> edit/add form labels are visual only (no <code>for</code>/<code>id</code> association); screen readers hear unnamed textboxes.</li>
+    <li><strong>Debt 2 — step tabs are <code>div</code>s:</strong> the Add wizard's Category→Photo strip isn't keyboard-reachable and announces nothing.</li>
+    <li><strong>Debt 3 — color-only signals:</strong> compact-card flip state and the (flagged-off) border legend rely on color alone; keep this on the radar for when Status ships.</li>
+    <li><strong>Watch:</strong> 10px nav label type is at the floor; fine with icons, don't go smaller. Busy closet-photo background sits behind light text in a few spots — the wash overlay mostly saves it.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">Blind spots</p>
+  <h2>What founder familiarity is hiding</h2>
+  <ul>
+    <li><strong>You know the demo closet is fake. Nobody else does.</strong> You've seen these twelve Aritzia items hundreds of times; a tester sees a bug ("it synced someone else's account?!"). This is the single highest-risk first impression and it's invisible from inside the project.</li>
+    <li><strong>You never use manual add.</strong> The import parser is the headline, so the form got no love — but the parser covers a handful of retailers. Any tester whose inbox is Zara/H&amp;M/Uniqlo-shaped lands in the 9-step wizard as their <em>primary</em> path, not the fallback.</li>
+    <li><strong>Your muscle memory routes around the drawer.</strong> You know "Back to Carousel" means Closet because you named the component. Testers will read internal vocabulary ("Carousel", "Borders", "View All") as a different, half-finished app.</li>
+    <li><strong>Two identical Google buttons feel obvious to you</strong> because you built two OAuth clients. To a user it's "didn't I already do this?" — and the second one shows Google's scary screen with none of your reassurance copy (you already documented this in the auth-clarity mockup; it isn't built).</li>
+    <li><strong>The 30-second claim is only tested on your device.</strong> The OAuth round-trip resume (<code>closetly-onboarding-stage</code>) is covered by unit tests but has never been verified on the deployed URL — the one flow every single tester will exercise on day one.</li>
+  </ul>
+
+  <h3>Probably overestimating</h3>
+  <ul>
+    <li>The value of the Textile Compendium's depth — beta users need "cold wash, lay flat", not vicuña micron counts.</li>
+    <li>Filter breadth (8 dimensions, 10 sorts) for closets under 50 items — count feedback + text search will do 90% of the work.</li>
+    <li>The install step's contribution — on iOS Safari it's a manual multi-step ask at the exact moment users want to see their closet.</li>
+  </ul>
+  <h3>Probably underestimating</h3>
+  <ul>
+    <li>Manual-add friction as an activation killer for testers the parser doesn't cover.</li>
+    <li>How much silent unlabeled demo data will contaminate your first PostHog reads (item counts, search usage) and your testers' trust.</li>
+    <li>Second-OAuth drop-off on the headline feature.</li>
+  </ul>
+  <h3>Not yet validated</h3>
+  <ul>
+    <li>The full OAuth resume loop (sign-in → redirect → name step) on the production URL.</li>
+    <li>Parser hit-rate on real testers' inboxes (your fixtures are REI/eBay/Aritzia-weighted).</li>
+    <li>PWA install completion rate on iOS — the platform most of your 30 testers likely carry.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">Wins</p>
+  <h2>Real progress since the last review cycle</h2>
+  <ul>
+    <li><strong>Onboarding rebuilt</strong> (PR #152): 1,099-line slideshow → 4-screen value tour with skip paths, OAuth-surviving state machine, and the NavPreviewStrip that teaches the nav before the app opens.</li>
+    <li><strong>Bottom nav shipped</strong> (PR #148): the five-slot thumb layout matches the MVP feature set exactly — the information architecture argument is already won at the tab bar.</li>
+    <li><strong>Import funnel hardened</strong> (PRs #151, #153 + email-import-ux): stage badges, metadata progress, "Opening email…" skeleton (killed the #1 "it froze" report), and raw Gmail errors mapped to plain language with Reconnect/Retry actions.</li>
+    <li><strong>Observability in place</strong>: consent-gated PostHog live, full funnel taxonomy instrumented — this review's funnel becomes measurable on day one.</li>
+    <li><strong>Trust infrastructure</strong>: honest unverified-app copy, account deletion that truly erases, analytics consent that plainly says "no data sold".</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">Recommendations</p>
+  <h2>Ten highest-ROI improvements</h2>
+
+  <div class="rec"><h3>1 · Label the demo closet &amp; strip <code>ISDEMO</code> from the edit form</h3>
+    <div class="facts"><span class="pill p0">Before beta</span><span>Effort: hours</span><span>Impact: first-session trust + clean analytics</span></div>
+    <p>"Sample" chip on demo cards, one-line banner ("These are sample items — clear them anytime"), remove the raw flag field. The clever demo lifecycle you already built starts working instead of backfiring.</p></div>
+
+  <div class="rec"><h3>2 · Give the Add wizard an exit with a discard confirm</h3>
+    <div class="facts"><span class="pill p0">Before beta</span><span>Effort: hours</span><span>Impact: removes the only true dead end</span></div>
+    <p>Visible ✕ on every step; nav-tap mid-form asks "Discard this item?". No tester should lose 8 steps of typing silently.</p></div>
+
+  <div class="rec"><h3>3 · Finish the Status/Location dark-launch</h3>
+    <div class="facts"><span class="pill p0">Before beta</span><span>Effort: hours</span><span>Impact: MVP story integrity</span></div>
+    <p>The flag exists; three surfaces missed it — edit-form status dropdown, Status/Location filter dimensions, "Borders: Off" toggle. Gate all three.</p></div>
+
+  <div class="rec"><h3>4 · Un-collide the consent banner and tour CTA</h3>
+    <div class="facts"><span class="pill p0">Before beta</span><span>Effort: hours</span><span>Impact: first 5 seconds</span></div>
+    <p>Pad the tour's bottom while the banner is visible, or delay the banner one screen. The user's first intended tap should never be under Accept/Decline.</p></div>
+
+  <div class="rec"><h3>5 · Reuse the unverified-app reassurance at both OAuth doors</h3>
+    <div class="facts"><span class="pill p1">Before beta</span><span>Effort: hours</span><span>Impact: protects the headline feature's funnel</span></div>
+    <p>Email-tab connect card and Profile sign-in get the same "Heads up" block the onboarding has. One component, three placements.</p></div>
+
+  <div class="rec"><h3>6 · Slim the drawer to account concerns</h3>
+    <div class="facts"><span class="pill p1">Before beta if possible</span><span>Effort: ~1 day</span><span>Impact: one mental model instead of two</span></div>
+    <p>Drawer = Sign in/Profile, backup/restore, Account &amp; Data, version. Kill "View All / Fabric Guide / Fiber Journey / Back to Carousel" (all reachable from tabs) and move "Clear Closet" behind Account &amp; Data with its existing confirm.</p></div>
+
+  <div class="rec"><h3>7 · Fix compact-card backs</h3>
+    <div class="facts"><span class="pill p1">During beta</span><span>Effort: hours</span><span>Impact: perceived quality on the default closet view</span></div>
+    <p>Normal word wrapping + 2-line clamp on titles, keep "See all details" inside bounds, close other flipped cards on flip.</p></div>
+
+  <div class="rec"><h3>8 · Give Care a task-first front door in app style</h3>
+    <div class="facts"><span class="pill p1">During beta</span><span>Effort: 1–2 days</span><span>Impact: converts a brochure into a feature</span></div>
+    <p>Open Care with "Your closet's fabrics" — the 3–4 materials the user actually owns, linking into the compendium. Restyle the hero to cream/terracotta; keep the compendium below as depth.</p></div>
+
+  <div class="rec"><h3>9 · Cut the Add wizard's perceived effort</h3>
+    <div class="facts"><span class="pill p2">During beta</span><span>Effort: 1–2 days</span><span>Impact: activation for parser-missed testers</span></div>
+    <p>Photo first (it's the fun part), merge Occasion/Age/Care into one optional "Details" step, color swatches instead of a 14-item checkbox column, rename "Age" → "Purchased". Goal: 3 required steps, everything else skippable.</p></div>
+
+  <div class="rec"><h3>10 · Modernize the edit form</h3>
+    <div class="facts"><span class="pill p2">After beta</span><span>Effort: 2–3 days</span><span>Impact: quality-of-life; not activation-critical</span></div>
+    <p>Real date input, photo management row, associated labels, and title clearance from the ✕. Fold into the E11 wear-tracking work if that's next.</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 120" role="img" aria-label="Work distribution: six recommendations before beta, three during beta, one after beta.">
+      <g font-size="12">
+        <rect x="10" y="30" width="438" height="34" rx="5" fill="var(--h4)"/>
+        <rect x="452" y="30" width="219" height="34" rx="5" fill="var(--h3)"/>
+        <rect x="675" y="30" width="73" height="34" rx="5" fill="var(--h2)"/>
+        <text x="20" y="52" fill="#fff" font-weight="700">Before beta · 6 items (#1–5 + drawer)</text>
+        <text x="462" y="52" fill="#fff" font-weight="700">During · 3</text>
+        <text x="684" y="52" fill="var(--ink)" font-weight="700">After</text>
+        <text x="10" y="94" fill="var(--muted)" font-size="11">Everything in "Before beta" is copy, CSS, or an existing flag — roughly two focused days total. Nothing requires new backend.</text>
+      </g>
+    </svg>
+  </figure>
+</section>
+
+<section>
+  <p class="eyebrow">If you do nothing else</p>
+  <h2>The two-day pre-launch punch list</h2>
+  <ul class="check">
+    <li>Sample chips + banner on demo items; delete <code>ISDEMO</code> from the edit form</li>
+    <li>✕ with discard confirm on the Add wizard</li>
+    <li>Flag off: edit-form status row, Status/Location filters, Borders toggle</li>
+    <li>Consent banner no longer covers the tour CTA</li>
+    <li>Unverified-app copy on the Email connect card</li>
+    <li>Run the real OAuth round-trip once on the deployed URL, on a phone</li>
+  </ul>
+</section>
+
+<footer class="footer">
+  Reviewed hands-on in-browser (mobile 375×812 + desktop spot-checks) against the Tight MVP scope, on <code>main</code> merged with <code>feat/onboarding-profile-flow</code> (PR #152). Engineering, security, and launch-infra are explicitly out of scope. Funnel percentages are estimates for prioritization, not measurements.
+</footer>
+
+</div>
