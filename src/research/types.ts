@@ -16,4 +16,6 @@ export type Answers = Record<string, Answer>;
 export interface ResearchPayload {
   questionnaireId: string; version: string; cohort: string; campaign: string;
   submissionId: string; elapsedSeconds: number; answers: Answers;
+  /** Honeypot: always empty for people. Hidden from users and assistive tech. */
+  website?: string;
 }
