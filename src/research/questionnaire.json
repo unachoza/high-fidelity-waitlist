@@ -543,24 +543,29 @@
         },
         {
           "id": "influencers",
-          "label": "Influencers"
+          "label": "Influencers",
+          "image": "/research/assets/inspo-influencers.webp"
         },
         {
           "id": "fashion-magazines",
-          "label": "Fashion magazines"
+          "label": "Fashion magazines",
+          "image": "/research/assets/inspo-magazines.webp"
         },
         {
           "id": "people-i-see-in-everyday-life",
-          "label": "People I see in everyday life"
+          "label": "People I see in everyday life",
+          "image": "/research/assets/inspo-street-style.webp"
         },
         {
           "id": "my-own-ideas",
-          "label": "My own ideas"
+          "label": "My own ideas",
+          "image": "/research/assets/inspo-own-ideas.webp"
         },
         {
           "id": "i-don-t-actively-look-for-inspiration",
           "label": "I don’t actively look for inspiration",
-          "exclusive": true
+          "exclusive": true,
+          "image": "/research/assets/inspo-no-inspiration.webp"
         },
         {
           "id": "other",
@@ -919,7 +924,8 @@
             "ids": [
               "never"
             ]
-          }
+          },
+          "image": "/research/assets/photo-delete.webp"
         },
         {
           "id": "use-a-dedicated-outfit-app",
@@ -930,12 +936,14 @@
             "ids": [
               "never"
             ]
-          }
+          },
+          "image": "/research/assets/photo-app.webp"
         },
         {
           "id": "i-don-t-take-outfit-photos",
           "label": "I don’t take outfit photos",
-          "exclusive": true
+          "exclusive": true,
+          "image": "/research/assets/photo-none.webp"
         },
         {
           "id": "other",
@@ -1104,7 +1112,8 @@
         },
         {
           "id": "knowing-what-i-wore-to-particular-events",
-          "label": "Knowing what I wore to particular events"
+          "label": "Knowing what I wore to particular events",
+          "image": "/research/assets/wear-events.webp"
         },
         {
           "id": "remembering-who-saw-me-in-what",
@@ -1118,7 +1127,8 @@
         },
         {
           "id": "discovering-my-most-worn-clothes",
-          "label": "Discovering my most-worn clothes"
+          "label": "Discovering my most-worn clothes",
+          "image": "/research/assets/wear-most-worn.webp"
         },
         {
           "id": "getting-personalized-outfit-ideas",
@@ -1137,7 +1147,8 @@
         },
         {
           "id": "understanding-cost-per-wear",
-          "label": "Understanding cost per wear"
+          "label": "Understanding cost per wear",
+          "image": "/research/assets/wear-cost-per-wear.webp"
         },
         {
           "id": "remembering-special-moments",
@@ -1146,12 +1157,14 @@
         },
         {
           "id": "sharing-outfit-inspiration-with-friends",
-          "label": "Sharing outfit inspiration with friends"
+          "label": "Sharing outfit inspiration with friends",
+          "image": "/research/assets/wear-sharing.webp"
         },
         {
           "id": "nothing-i-wouldn-t-want-to-log-outfits",
           "label": "Nothing — I wouldn’t want to log outfits",
-          "exclusive": true
+          "exclusive": true,
+          "image": "/research/assets/wear-no-logging.webp"
         }
       ],
       "followups": [
@@ -2054,20 +2067,24 @@
         },
         {
           "id": "finding-time",
-          "label": "Finding time"
+          "label": "Finding time",
+          "image": "/research/assets/care-time.webp"
         },
         {
           "id": "putting-clothes-away",
-          "label": "Putting clothes away"
+          "label": "Putting clothes away",
+          "image": "/research/assets/care-put-away.webp"
         },
         {
           "id": "knowing-which-detergent-to-use",
-          "label": "Knowing which detergent to use"
+          "label": "Knowing which detergent to use",
+          "image": "/research/assets/care-detergent.webp"
         },
         {
           "id": "no-major-challenges",
           "label": "No major challenges",
-          "exclusive": true
+          "exclusive": true,
+          "image": "/research/assets/care-no-challenges.webp"
         },
         {
           "id": "other",
@@ -2239,12 +2256,14 @@
         {
           "id": "my-most-versatile-pieces",
           "label": "My most versatile pieces",
-          "description": "Garments that work with the most outfits."
+          "description": "Garments that work with the most outfits.",
+          "image": "/research/assets/insight-versatile.webp"
         },
         {
           "id": "my-signature-combinations",
           "label": "My signature combinations",
-          "description": "Clothes and accessories I naturally wear together."
+          "description": "Clothes and accessories I naturally wear together.",
+          "image": "/research/assets/insight-signature.webp"
         },
         {
           "id": "unexpected-outfit-combinations",
@@ -2267,7 +2286,8 @@
         {
           "id": "my-wardrobe-gaps",
           "label": "My wardrobe gaps",
-          "description": "What would make my wardrobe more versatile."
+          "description": "What would make my wardrobe more versatile.",
+          "image": "/research/assets/insight-gaps.webp"
         },
         {
           "id": "my-style-evolution",
@@ -2278,22 +2298,26 @@
         {
           "id": "my-wardrobe-composition",
           "label": "My wardrobe composition",
-          "description": "Brands, fabrics, categories and patterns."
+          "description": "Brands, fabrics, categories and patterns.",
+          "image": "/research/assets/insight-composition.webp"
         },
         {
           "id": "my-sustainable-wardrobe",
           "label": "My sustainable wardrobe",
-          "description": "How much I reuse, repair and make the most of what I own."
+          "description": "How much I reuse, repair and make the most of what I own.",
+          "image": "/research/assets/insight-sustainable.webp"
         },
         {
           "id": "my-fashion-memories",
           "label": "My fashion memories",
-          "description": "Outfits connected to people, places and experiences."
+          "description": "Outfits connected to people, places and experiences.",
+          "image": "/research/assets/insight-fashion-memories.webp"
         },
         {
           "id": "my-wardrobe-wrapped",
           "label": "My wardrobe wrapped",
-          "description": "A monthly or annual wardrobe celebration."
+          "description": "A monthly or annual wardrobe celebration.",
+          "image": "/research/assets/insight-wrapped.webp"
         },
         {
           "id": "none-of-these",
@@ -2424,7 +2448,8 @@
         },
         {
           "id": "scan-clothing-labels",
-          "label": "Scan clothing labels"
+          "label": "Scan clothing labels",
+          "image": "/research/assets/build-scan-labels.webp"
         },
         {
           "id": "i-wouldn-t-want-to-build-a-digital-wardrobe",

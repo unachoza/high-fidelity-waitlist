@@ -6,7 +6,7 @@ const config=JSON.parse(readFileSync(new URL('src/research/questionnaire.json',r
 const all=config.questions.flatMap(q=>[q,...q.followups]);
 test('20 main questions, 35 optional followups, unique IDs and existing image files',()=>{
   assert.equal(config.questions.length,20);assert.equal(all.length,55);assert.equal(new Set(all.map(q=>q.id)).size,55);
-  assert.equal(readdirSync(new URL('public/research/assets/',root)).filter(x=>x.endsWith('.webp')).length,66);
+  assert.equal(readdirSync(new URL('public/research/assets/',root)).filter(x=>x.endsWith('.webp')).length,91);
   for(const q of all){assert.equal(q.optional,true);assert.equal(new Set(q.options.map(o=>o.id)).size,q.options.length);assert.equal(q.rankable,q.type==='multi');for(const image of [q.image,...q.options.map(o=>o.image)].filter(Boolean))assert.ok(existsSync(new URL('public'+image,root)),image);}
 });
 test('predicate dependencies point only to earlier known questions and valid option IDs',()=>{
