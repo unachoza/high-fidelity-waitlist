@@ -46,6 +46,7 @@ function applies_(rule, answers) {
 function require_(test) { if (!test) throw new Error('Invalid research payload'); }
 function values_(p) {
   require_(p && p.questionnaireId === CONTRACT.id && p.version === CONTRACT.version);
+  require_(p && !p.website);
   require_(typeof p.submissionId === 'string' && /^[a-f0-9-]{36}$/i.test(p.submissionId));
   require_([p.cohort,p.campaign].every(s => typeof s === 'string' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(s)));
   require_(Number.isInteger(p.elapsedSeconds) && p.elapsedSeconds >= 0 && p.elapsedSeconds <= 604800);
@@ -99,6 +100,16 @@ function doPost(e) {
       const itemResponse = old.getResponseForItem(idItem);
       if (itemResponse && itemResponse.getResponse() === values.submission_id) return json_({ok:true,receiptId:old.getId()});
     }
+    // Hard caps for a small pilot. Retries of a saved submission returned above and are never counted.
+    // Optional Script Properties override: HOURLY_CAP (default 150), TOTAL_CAP (default 2000).
+    const hourlyCap = Number(props.getProperty('HOURLY_CAP')) || 150;
+    const totalCap = Number(props.getProperty('TOTAL_CAP')) || 2000;
+    const now = Date.now();
+    const windowStart = Number(props.getProperty('RATE_WINDOW_START')) || 0;
+    const fresh = now - windowStart >= 3600000;
+    const count = fresh ? 0 : Number(props.getProperty('RATE_COUNT')) || 0;
+    if (form.getResponses().length >= totalCap || count >= hourlyCap) return json_({ok:false,reason:'limit'});
+    props.setProperties({RATE_WINDOW_START: String(fresh ? now : windowStart), RATE_COUNT: String(count + 1)});
     let response = form.createResponse();
     Object.keys(values).forEach(name => {
       if (!map[name]) throw new Error('Missing mapping');

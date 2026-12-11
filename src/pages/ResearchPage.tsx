@@ -25,6 +25,7 @@ export default function ResearchPage() {
 	const [error, setError] = useState("");
 	const [receipt, setReceipt] = useState("");
 	const [attempted, setAttempted] = useState(false);
+	const [honeypot, setHoneypot] = useState("");
 	const inFlight = useRef(false);
 	const navigated = useRef(false);
 	const current = questions[step];
@@ -90,6 +91,7 @@ export default function ResearchPage() {
 				submissionId,
 				elapsedSeconds: Math.max(0, Math.round((Date.now() - started) / 1000)),
 				answers: submissionAnswers(questions, answers),
+				website: honeypot,
 			});
 			navigated.current = true;
 			setReceipt(receiptId);
@@ -185,6 +187,19 @@ export default function ResearchPage() {
 									{error}
 								</p>
 							)}
+							<div className="research-hp" aria-hidden="true">
+								<label>
+									Leave this field empty
+									<input
+										type="text"
+										name="research-website"
+										tabIndex={-1}
+										autoComplete="off"
+										value={honeypot}
+										onChange={e => setHoneypot(e.target.value)}
+									/>
+								</label>
+							</div>
 							<nav className="research-nav" aria-label="Survey navigation">
 								<button type="button" className="research-link" disabled={loading || attempted} onClick={restart}>
 									↻ Start Over
