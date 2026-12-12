@@ -37,6 +37,7 @@ export default async function handler(req, res) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload) || JSON.stringify(payload).length > 80_000 || typeof payload.submissionId !== 'string' || !/^[a-f0-9-]{36}$/i.test(payload.submissionId)) return res.status(400).json({ ok: false });
   // Honeypot: people never see this field. Bots that fill it get a generic refusal; nothing is forwarded.
   if (typeof payload.website === 'string' && payload.website.trim() !== '') return res.status(400).json({ ok: false });
+  if (payload.email !== undefined && (typeof payload.email !== 'string' || payload.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email))) return res.status(400).json({ ok: false });
   const { website: _website, ...clean } = payload;
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (limited(ip)) return res.status(429).json({ ok: false });

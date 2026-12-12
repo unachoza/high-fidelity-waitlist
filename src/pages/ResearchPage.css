@@ -122,3 +122,13 @@
 @media (min-width: 600px) { .research-shell { padding: 24px 30px 40px; } }
 @media (prefers-reduced-motion: reduce) { .research-page *, .research-page *::before, .research-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 .research-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.research-email { display: grid; gap: 6px; margin: 4px 0 14px; text-align: left; }
+.research-email label { font-weight: 600; }
+.research-email .research-hint { margin: 0; }
+.research-email input { width: 100%; padding: 12px; font-size: 16px !important; border-radius: 8px; border: 1px solid #c5b8a7; background: #fff; }
+.research-email .research-error { margin-top: 4px; }
+/* Final question: primary action gets its own full-width row so the four controls never crowd on phones. */
+@media (max-width: 480px) {
+  .research-nav--final { flex-wrap: wrap; justify-content: space-between; }
+  .research-nav--final .research-primary { order: -1; flex: 1 1 100%; }
+}

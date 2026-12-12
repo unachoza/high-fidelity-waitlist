@@ -32,6 +32,15 @@ const PrivacyPolicy = () => {
 					preferences, and estimated wardrobe size. The survey is entirely optional and is used solely for product research.
 				</p>
 				<p>
+					<strong>Customer research survey.</strong> Our separate customer research survey is anonymous by default. At the start,
+					you may optionally share your <strong>email address</strong> if you would like an invitation to try Nothing To Wear or
+					to join future research. If you do, we store that email together with your survey answers, which means your answers can
+					be linked to you. If you leave it blank, we do not ask for your name or email. We also record the cohort and campaign
+					link you arrived from, how long you took, and your answers. Please do not include names or other identifying details
+					about yourself or other people in open-text answers. Sharing your email does not connect to or give us access to your
+					Gmail or any other account. To remove your email or answers, contact us using the details below.
+				</p>
+				<p>
 					<strong>Referrals.</strong> The survey also lets you refer people you think would like Nothing To Wear. If you choose to
 					do this, we collect the <strong>email address and (optionally) phone number</strong> you provide for each person, solely
 					so we can send them a one-time invitation to join the waitlist. We do not use referred contacts for any other purpose,

@@ -18,4 +18,6 @@ export interface ResearchPayload {
   submissionId: string; elapsedSeconds: number; answers: Answers;
   /** Honeypot: always empty for people. Hidden from users and assistive tech. */
   website?: string;
+  /** Optional tester email, only when the participant chooses to share it. */
+  email?: string;
 }
