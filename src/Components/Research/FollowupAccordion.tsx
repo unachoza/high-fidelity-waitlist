@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Answer, Answers, MainQuestion } from '../../research/types';
 import { blankAnswer, hasAnswer, summarize, visibleFollowups } from '../../research/state';
 import QuestionControls from './QuestionControls';
+import { newlyRevealed, reserveScrollRoom, scrollElementToTop } from '../../research/scroll';
 interface Props { question: MainQuestion; answers: Answers; onChange: (id: string, answer: Answer) => void }
 export default function FollowupAccordion({ question, answers, onChange }: Props) {
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -10,6 +11,8 @@ export default function FollowupAccordion({ question, answers, onChange }: Props
   const sectionRef = useRef<HTMLElement>(null);
   const moveFocus = useRef(false);
   const [announcement, setAnnouncement] = useState('');
+  const seen = useRef<{ question: string; ids: string[] }>({ question: question.id, ids: [] });
+  const expandedByUser = useRef(false);
   const parent = answers[question.id];
   const relevant = hasAnswer(parent) ? visibleFollowups(question, answers) : [];
   // Keep previously answered/visited extras accessible on Back even if More is collapsed.
@@ -25,6 +28,26 @@ export default function FollowupAccordion({ question, answers, onChange }: Props
     const rect = target.getBoundingClientRect();
     if (rect.top < 80 || rect.bottom > window.innerHeight - 110) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }, [activeId, announcement]);
+  // Scroll only when follow-ups newly appear (not on every selection or rerender, and not when
+  // returning to a question that already shows them). Focus is left where the user is.
+  const visibleKey = rows.map(q => q.id).join('|');
+  const initialRender = useRef(true);
+  useEffect(() => {
+    const ids = visibleKey ? visibleKey.split('|') : [];
+    const prev = seen.current.question === question.id ? seen.current.ids : ids;
+    seen.current = { question: question.id, ids };
+    const skip = initialRender.current || expandedByUser.current;
+    initialRender.current = false;
+    expandedByUser.current = false;
+    if (skip) return;
+    const [first] = newlyRevealed(prev, ids);
+    if (!first) return;
+    const target = prev.length === 0 ? sectionRef.current : headings.current.get(first)?.closest('.research-followup');
+    if (!target) return;
+    const page = target.closest<HTMLElement>('.research-page');
+    if (page) reserveScrollRoom(target, page); // lets the heading reach the top even at the end of the page
+    scrollElementToTop(target, 'smooth');
+  }, [visibleKey, question.id]);
   if (!relevant.length) return null;
   const close = (id: string, answer: Answer) => {
     moveFocus.current = true;
@@ -49,7 +72,7 @@ export default function FollowupAccordion({ question, answers, onChange }: Props
         <div className="research-actions"><button className="research-link" type="button" onClick={() => close(q.id, { ...blankAnswer(), status: 'skipped' })}>Skip for now</button><button type="button" className="research-secondary" disabled={!hasAnswer(a)} onClick={() => close(q.id, { ...a, status: 'done' })}>Done</button></div>
       </div>}
     </section>; })}
-    {relevant.length > rows.length && <button type="button" className="research-link" onClick={() => setMore(true)}>More optional questions ({relevant.length - rows.length})</button>}
+    {relevant.length > rows.length && <button type="button" className="research-link" onClick={() => { expandedByUser.current = true; setMore(true); }}>More optional questions ({relevant.length - rows.length})</button>}
     <span className="research-sr-only" role="status">{announcement}</span>
   </section>;
 }
