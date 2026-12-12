@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { reserveScrollRoom, scrollElementToTop } from "../research/scroll";
 import logoImg from "../assets/logo-mark.png";
 import "../Components/WaitlistSection/Survey.css";
 import "./ResearchPage.css";
@@ -28,11 +29,18 @@ export default function ResearchPage() {
 	const [honeypot, setHoneypot] = useState("");
 	const inFlight = useRef(false);
 	const navigated = useRef(false);
+	const progressRef = useRef<HTMLDivElement>(null);
 	const current = questions[step];
 	useEffect(() => {
 		if (!navigated.current) return;
 		navigated.current = false;
-		window.scrollTo({ top: 0, behavior: "instant" });
+		// Inside the questionnaire, start at the progress bar so the brand header and preview banner stay out of view.
+		if (step >= 0 && !receipt && progressRef.current) {
+			const page = progressRef.current.closest<HTMLElement>(".research-page");
+			if (page) reserveScrollRoom(progressRef.current, page);
+			scrollElementToTop(progressRef.current);
+		}
+		else window.scrollTo({ top: 0, behavior: "instant" });
 		document.getElementById("research-question-heading")?.focus({ preventScroll: true });
 	}, [step, receipt]);
 	useEffect(() => {
@@ -170,7 +178,7 @@ export default function ResearchPage() {
 				) : (
 					current && (
 						<>
-							<div className="research-progress">
+							<div className="research-progress" ref={progressRef}>
 								<div>
 									<span>
 										{step + 1} of {questions.length}
