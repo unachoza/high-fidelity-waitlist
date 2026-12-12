@@ -11,12 +11,21 @@ function limited(ip) {
   if (hits.size > 5000) for (const [k, v] of hits) if (!v.some(t => now - t < WINDOW_MS)) hits.delete(k);
   return false;
 }
+const ENDPOINT_PATTERN = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+const cleanEnv = v => String(v ?? '').trim().replace(/^(["'])(.*)\1$/, '$2').trim();
+// Failure reasons are non-secret codes only (never values) so a deployed failure can be diagnosed.
+function fail(res, status, reason) {
+  console.error('research-api', status, reason);
+  return res.status(status).json({ ok: false, reason });
+}
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
-  const endpoint = process.env.NTW_RESEARCH_SCRIPT_URL;
-  const secret = process.env.NTW_RESEARCH_SCRIPT_SECRET;
-  if (!endpoint || !secret || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) return res.status(503).json({ ok: false });
+  // Pasted env values often carry stray whitespace/newlines or quotes; normalise before validating.
+  const endpoint = cleanEnv(process.env.NTW_RESEARCH_SCRIPT_URL);
+  const secret = cleanEnv(process.env.NTW_RESEARCH_SCRIPT_SECRET);
+  const configError = !endpoint ? 'missing_url' : !secret ? 'missing_secret' : !ENDPOINT_PATTERN.test(endpoint) ? 'bad_url_format' : '';
+  if (configError) return fail(res, 503, configError);
   // Cross-origin form posts are rejected. No browser CORS permission is granted.
   if (req.headers.origin) {
     try { if (new URL(req.headers.origin).host !== req.headers.host) return res.status(403).json({ ok: false }); }
@@ -33,9 +42,10 @@ export default async function handler(req, res) {
   if (limited(ip)) return res.status(429).json({ ok: false });
   try {
     const upstream = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ secret, payload: clean }), redirect: 'follow', signal: AbortSignal.timeout(35_000) });
-    const result = await upstream.json();
-    if (result?.reason === 'limit') return res.status(429).json({ ok: false });
+    let result;
+    try { result = await upstream.json(); } catch { return fail(res, 502, `upstream_not_json_${upstream.status}`); }
+    if (result?.reason === 'limit') return fail(res, 429, 'limit');
     if (upstream.ok && result?.ok === true && typeof result.receiptId === 'string' && result.receiptId) return res.status(200).json({ ok: true, receiptId: result.receiptId });
-  } catch { /* Do not log raw responses or secrets. */ }
-  return res.status(502).json({ ok: false });
+    return fail(res, 502, result?.reason ? `upstream_${String(result.reason).slice(0, 30)}` : 'upstream_rejected');
+  } catch (err) { return fail(res, 502, err?.name === 'TimeoutError' ? 'upstream_timeout' : 'upstream_unreachable'); }
 }
