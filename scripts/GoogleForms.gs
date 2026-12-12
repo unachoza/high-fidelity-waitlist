@@ -5,7 +5,7 @@ const CONTRACT = {"id":"ntw-wardrobe-research","version":"1.0-draft","questions"
 // Run setupResearchForm once as owner, authorize, then deploy as web app executing as owner.
 // Keep form edit and linked spreadsheet access private; do not distribute the backend responder URL.
 function fields_() {
-  const list = ['submission_id','questionnaire_id','version','cohort','campaign','elapsed_seconds'];
+  const list = ['submission_id','questionnaire_id','version','cohort','campaign','elapsed_seconds','email'];
   CONTRACT.questions.forEach(q => {
     list.push(q.id + '__status', q.id + (q.type === 'text' ? '__text' : '__selected'));
     if (q.rankable) list.push(q.id + '__ranked');
@@ -54,6 +54,10 @@ function values_(p) {
   const known = new Set(CONTRACT.questions.map(q => q.id));
   require_(Object.keys(p.answers).every(id => known.has(id)));
   const result = {submission_id:p.submissionId, questionnaire_id:p.questionnaireId,version:p.version,cohort:p.cohort,campaign:p.campaign,elapsed_seconds:String(p.elapsedSeconds)};
+  if (p.email !== undefined && p.email !== '') {
+    require_(typeof p.email === 'string' && p.email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email));
+    result.email = p.email;
+  }
   const accepted = {};
   CONTRACT.questions.forEach(q => {
     const a = p.answers[q.id];
@@ -78,6 +82,20 @@ function values_(p) {
     if (ids.includes('other') && a.otherText) result[q.id + '__other'] = a.otherText;
   });
   return result;
+}
+// ONE-TIME, ADDITIVE migration for an existing form: run this once after pasting the new file.
+// It only adds missing fields (e.g. 'email') to the existing form and field map. It never deletes
+// or recreates the form, the sheet or any response.
+function addMissingResearchFields() {
+  const props = PropertiesService.getScriptProperties();
+  const form = FormApp.openById(props.getProperty('FORM_ID'));
+  const map = JSON.parse(props.getProperty('FIELD_MAP'));
+  const added = [];
+  fields_().forEach(name => {
+    if (!map[name]) { map[name] = String(form.addParagraphTextItem().setTitle(name).setRequired(false).getId()); added.push(name); }
+  });
+  props.setProperty('FIELD_MAP', JSON.stringify(map));
+  console.log('Added fields: ' + (added.length ? added.join(', ') : 'none (already up to date)'));
 }
 function doPost(e) {
   const props = PropertiesService.getScriptProperties();

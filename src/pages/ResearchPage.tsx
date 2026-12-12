@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { checkEmail } from "../research/email";
 import { reserveScrollRoom, scrollElementToTop } from "../research/scroll";
 import logoImg from "../assets/logo-mark.png";
 import "../Components/WaitlistSection/Survey.css";
@@ -27,6 +28,8 @@ export default function ResearchPage() {
 	const [receipt, setReceipt] = useState("");
 	const [attempted, setAttempted] = useState(false);
 	const [honeypot, setHoneypot] = useState("");
+	const [email, setEmail] = useState("");
+	const [emailError, setEmailError] = useState("");
 	const inFlight = useRef(false);
 	const navigated = useRef(false);
 	const progressRef = useRef<HTMLDivElement>(null);
@@ -61,6 +64,8 @@ export default function ResearchPage() {
 		if (!window.confirm("Start over? All your answers will be cleared.")) return;
 
 		setAnswers({});
+		setEmail("");
+		setEmailError("");
 		setStep(-1);
 		setStarted(0);
 		setSubmissionId(crypto.randomUUID());
@@ -87,6 +92,8 @@ export default function ResearchPage() {
 	};
 	const finish = async () => {
 		if (inFlight.current || !researchEnabled || !current) return;
+		const emailCheck = checkEmail(email);
+		if (!emailCheck.ok) return;
 		inFlight.current = true;
 		setAttempted(true);
 		setLoading(true);
@@ -100,6 +107,7 @@ export default function ResearchPage() {
 				elapsedSeconds: Math.max(0, Math.round((Date.now() - started) / 1000)),
 				answers: submissionAnswers(questions, answers),
 				website: honeypot,
+				...(emailCheck.value ? { email: emailCheck.value } : {}),
 			});
 			navigated.current = true;
 			setReceipt(receiptId);
@@ -155,13 +163,48 @@ export default function ResearchPage() {
 							discoveries.
 						</p>
 						<p className="research-hint">
-							All questions are optional. We don't ask for your name or email. Please avoid identifying yourself or other
-							people in open-text answers. Your responses are used for product research; joining early access is separate.
+							All questions are optional, and sharing your email is optional too. Please avoid identifying other people in
+							open-text answers. Your responses are used for product research; joining early access is separate.
 						</p>
+						<div className="research-email">
+							<label htmlFor="research-email-input">Your email</label>
+							<p id="research-email-help" className="research-hint">
+								Leave your email if you'd like an invitation to try Nothing To Wear or participate in future research.
+								We only use it to contact you about Nothing To Wear; it does not connect to or give us access to your
+								Gmail or any other account.
+							</p>
+							<input
+								id="research-email-input"
+								type="email"
+								inputMode="email"
+								autoComplete="email"
+								autoCapitalize="none"
+								spellCheck={false}
+								maxLength={254}
+								placeholder="you@example.com"
+								value={email}
+								aria-describedby={emailError ? "research-email-help research-email-error" : "research-email-help"}
+								aria-invalid={emailError ? true : undefined}
+								onChange={(e) => {
+									setEmail(e.target.value);
+									setEmailError("");
+								}}
+							/>
+							{emailError && (
+								<p id="research-email-error" className="research-error" role="alert">
+									{emailError}
+								</p>
+							)}
+						</div>
 						<button
 							type="button"
 							className="research-primary"
 							onClick={() => {
+								if (!checkEmail(email).ok) {
+									setEmailError("That email doesn't look right. Check it, or clear the field to skip.");
+									document.getElementById("research-email-input")?.focus();
+									return;
+								}
 								if (!started) setStarted(Date.now());
 								navigate(0);
 							}}
@@ -208,7 +251,7 @@ export default function ResearchPage() {
 									/>
 								</label>
 							</div>
-							<nav className="research-nav" aria-label="Survey navigation">
+							<nav className={`research-nav${step === questions.length - 1 ? " research-nav--final" : ""}`} aria-label="Survey navigation">
 								<button type="button" className="research-link" disabled={loading || attempted} onClick={restart}>
 									↻ Start Over
 								</button>
