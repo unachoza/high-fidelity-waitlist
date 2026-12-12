@@ -1,5 +1,6 @@
 import type { ResearchPayload } from './types';
-export const researchEnabled = import.meta.env.VITE_RESEARCH_SUBMISSION_ENABLED === 'true';
+// Production builds always submit; local dev stays opt-in via VITE_RESEARCH_SUBMISSION_ENABLED=true.
+export const researchEnabled = import.meta.env.PROD || import.meta.env.VITE_RESEARCH_SUBMISSION_ENABLED === 'true';
 export async function submitResearch(payload: ResearchPayload): Promise<string> {
   if (!researchEnabled) throw new Error('Research collection is not configured yet. No answers were sent.');
   const controller = new AbortController();
