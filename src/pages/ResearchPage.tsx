@@ -188,17 +188,8 @@ export default function ResearchPage() {
 							A 20-question survey to help shape the future of Nothing To Wear. Share your wardrobe habits, memories and
 							discoveries.
 						</p>
-						<p className="research-hint">
-							All questions are optional, and sharing your email is optional too. Please avoid identifying other people in
-							open-text answers. Your responses are used for product research; joining early access is separate.
-						</p>
 						<div className="research-email">
-							<label htmlFor="research-email-input">Your email</label>
-							<p id="research-email-help" className="research-hint">
-								Leave your email if you'd like an invitation to try Nothing To Wear or participate in future research.
-								We only use it to contact you about Nothing To Wear; it does not connect to or give us access to your
-								Gmail or any other account.
-							</p>
+							<label htmlFor="research-email-input">Your email (optional)</label>
 							<input
 								id="research-email-input"
 								type="email"
@@ -209,7 +200,7 @@ export default function ResearchPage() {
 								maxLength={254}
 								placeholder="you@example.com"
 								value={email}
-								aria-describedby={emailError ? "research-email-help research-email-error" : "research-email-help"}
+								aria-describedby={emailError ? "research-email-error" : undefined}
 								aria-invalid={emailError ? true : undefined}
 								onChange={(e) => {
 									setEmail(e.target.value);
