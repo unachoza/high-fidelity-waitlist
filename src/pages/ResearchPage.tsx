@@ -44,8 +44,7 @@ export default function ResearchPage() {
 			const page = progressRef.current.closest<HTMLElement>(".research-page");
 			if (page) reserveScrollRoom(progressRef.current, page);
 			scrollElementToTop(progressRef.current);
-		}
-		else window.scrollTo({ top: 0, behavior: "instant" });
+		} else window.scrollTo({ top: 0, behavior: "instant" });
 		document.getElementById("research-question-heading")?.focus({ preventScroll: true });
 	}, [step, receipt]);
 	useEffect(() => {
@@ -188,16 +187,11 @@ export default function ResearchPage() {
 							A 20-question survey to help shape the future of Nothing To Wear. Share your wardrobe habits, memories and
 							discoveries.
 						</p>
-						<p className="research-hint">
-							All questions are optional, and sharing your email is optional too. Please avoid identifying other people in
-							open-text answers. Your responses are used for product research; joining early access is separate.
-						</p>
+
 						<div className="research-email">
 							<label htmlFor="research-email-input">Your email</label>
 							<p id="research-email-help" className="research-hint">
 								Leave your email if you'd like an invitation to try Nothing To Wear or participate in future research.
-								We only use it to contact you about Nothing To Wear; it does not connect to or give us access to your
-								Gmail or any other account.
 							</p>
 							<input
 								id="research-email-input"
@@ -273,11 +267,14 @@ export default function ResearchPage() {
 										tabIndex={-1}
 										autoComplete="off"
 										value={honeypot}
-										onChange={e => setHoneypot(e.target.value)}
+										onChange={(e) => setHoneypot(e.target.value)}
 									/>
 								</label>
 							</div>
-							<nav className={`research-nav${step === questions.length - 1 ? " research-nav--final" : ""}`} aria-label="Survey navigation">
+							<nav
+								className={`research-nav${step === questions.length - 1 ? " research-nav--final" : ""}`}
+								aria-label="Survey navigation"
+							>
 								<button type="button" className="research-link" disabled={loading || attempted} onClick={restart}>
 									↻ Start Over
 								</button>
