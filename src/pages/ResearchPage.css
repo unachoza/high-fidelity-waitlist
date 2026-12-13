@@ -132,3 +132,8 @@
   .research-nav--final { flex-wrap: wrap; justify-content: space-between; }
   .research-nav--final .research-primary { order: -1; flex: 1 1 100%; }
 }
+.research-share { border-top: 1px solid var(--border); margin: 18px 0 10px; padding-top: 14px; }
+.research-share h2 { font: italic 500 1.35rem/1.2 var(--serif); margin: 0 0 8px; }
+.research-share p { margin: 0 0 10px; }
+.research-share .research-hint { min-height: 1.3em; margin: 2px 0 0; }
+.research-welcome .research-share > .research-link { display: flex; width: fit-content; margin: 2px auto; }
