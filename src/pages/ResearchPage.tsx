@@ -8,6 +8,7 @@ import EddieMoment from "../Components/Research/EddieMoment";
 import QuestionScreen from "../Components/Research/QuestionScreen";
 import { questionnaire } from "../research/config";
 import { blankAnswer, hasAnswer, prune, submissionAnswers } from "../research/state";
+import { copySurveyLink, friendShareUrl, shareSurveyLink, type ShareOutcome } from "../research/share";
 import { researchEnabled, submitResearch } from "../research/submit";
 import type { Answer, Answers } from "../research/types";
 
@@ -30,6 +31,7 @@ export default function ResearchPage() {
 	const [honeypot, setHoneypot] = useState("");
 	const [email, setEmail] = useState("");
 	const [emailError, setEmailError] = useState("");
+	const [shareNote, setShareNote] = useState("");
 	const inFlight = useRef(false);
 	const navigated = useRef(false);
 	const progressRef = useRef<HTMLDivElement>(null);
@@ -90,6 +92,17 @@ export default function ResearchPage() {
 		});
 		navigate(step + 1);
 	};
+	const runShare = async (action: (url: string) => Promise<ShareOutcome>) => {
+		const outcome = await action(friendShareUrl(campaign.cohort));
+		if (outcome === "cancelled") return;
+		setShareNote(
+			outcome === "copied"
+				? "Link copied. Send it to a friend!"
+				: outcome === "failed"
+					? "We couldn't copy the link. Please try again."
+					: "",
+		);
+	};
 	const finish = async () => {
 		if (inFlight.current || !researchEnabled || !current) return;
 		const emailCheck = checkEmail(email);
@@ -143,6 +156,19 @@ export default function ResearchPage() {
 						</h1>
 						<p>Thank you. Your research response has been saved.</p>
 						<p>{questionnaire.postSubmit.prompt} Join our separate early-access list for opportunities to participate.</p>
+						<div className="research-share">
+							<h2>Good things are better shared.</h2>
+							<p>Have a friend who also has a closet full of clothes and nothing to wear? We'd love to hear from them.</p>
+							<button type="button" className="research-primary" onClick={() => runShare(shareSurveyLink)}>
+								Share with a friend
+							</button>
+							<button type="button" className="research-link" onClick={() => runShare(copySurveyLink)}>
+								Copy survey link
+							</button>
+							<p className="research-hint" role="status" aria-live="polite">
+								{shareNote}
+							</p>
+						</div>
 						<a href="/#waitlist-section" className="research-primary">
 							Explore early access
 						</a>
